@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이건명 (Geonmyeong Lee) — Seoul National University</title>
+<title>이건명 (GeonMyeong Lee) — Seoul National University</title>
 <style>
 *{ box-sizing:border-box; }
 body{
@@ -17,9 +17,9 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 .container{
-  max-width:700px;
+  max-width:720px;
   margin:0 auto;
-  padding:56px 24px 72px;
+  padding:52px 24px 72px;
 }
 a{
   color:#1a4d80;
@@ -30,7 +30,7 @@ a:hover{
 }
 
 header{
-  padding-bottom:24px;
+  padding-bottom:22px;
   border-bottom:1px solid #e5e7eb;
   margin-bottom:32px;
 }
@@ -53,7 +53,7 @@ header .aff{
   color:#444444;
 }
 header .contact-inline{
-  margin:12px 0 0;
+  margin:10px 0 0;
   font-size:14px;
   color:#555555;
 }
@@ -85,7 +85,10 @@ li{
 }
 
 .pub-item{
-  margin-bottom:14px;
+  margin-bottom:18px;
+}
+.pub-item:last-child{
+  margin-bottom:0;
 }
 .pub-title{
   font-weight:600;
@@ -99,7 +102,7 @@ li{
 .pub-authors{
   font-size:14px;
   color:#444444;
-  margin-top:4px;
+  margin-top:3px;
 }
 .pub-authors u{
   text-decoration:underline;
@@ -111,8 +114,14 @@ li{
   font-style:italic;
   margin-top:2px;
 }
+.pub-award{
+  font-style:normal;
+  font-weight:600;
+  color:#1a4d80;
+  margin-left:4px;
+}
 .pub-links{
-  margin-top:7px;
+  margin-top:6px;
   font-size:13.5px;
   display:flex;
   flex-wrap:wrap;
@@ -120,6 +129,39 @@ li{
 }
 .pub-links a{
   font-weight:500;
+}
+
+.cv-list{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.cv-list li{
+  display:flex;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:10px;
+}
+.cv-list li:last-child{
+  margin-bottom:0;
+}
+.cv-main{
+  flex:1;
+}
+.cv-main .org{
+  font-weight:600;
+  color:#111111;
+}
+.cv-main .sub{
+  font-size:14px;
+  color:#555555;
+  margin-top:2px;
+}
+.cv-date{
+  flex:none;
+  font-size:13.5px;
+  color:#666666;
+  white-space:nowrap;
 }
 
 .info-list{
@@ -133,21 +175,22 @@ li{
 }
 .info-list .k{
   display:inline-block;
-  width:72px;
+  width:68px;
   color:#666666;
 }
 
 footer{
-  margin-top:48px;
+  margin-top:44px;
   padding-top:16px;
   border-top:1px solid #eeeeee;
   font-size:12.5px;
   color:#888888;
 }
 
-@media (max-width:520px){
-  .container{ padding:36px 18px 56px; }
+@media (max-width:560px){
+  .container{ padding:34px 18px 56px; }
   header h1 span{ display:block; margin-left:0; margin-top:2px; }
+  .cv-list li{ flex-direction:column; gap:2px; }
 }
 </style>
 </head>
@@ -155,12 +198,10 @@ footer{
 <div class="container">
 
   <header>
-    <h1>이건명<span>Geonmyeong Lee</span></h1>
-    <p class="aff">서울대학교 협동과정 인공지능전공 대학원생</p>
+    <h1>이건명<span>GeonMyeong Lee</span></h1>
+    <p class="aff">서울대학교 협동과정 인공지능전공 석사과정</p>
     <p class="contact-inline">
       <a href="mailto:gmlee729@snu.ac.kr">gmlee729@snu.ac.kr</a>
-      <span class="sep">·</span>
-      <a href="tel:010-5416-0168">010-5416-0168</a>
       <span class="sep">·</span>
       <a href="https://github.com/LGMpr" target="_blank" rel="noopener">GitHub</a>
     </p>
@@ -169,22 +210,35 @@ footer{
   <section>
     <h2>About</h2>
     <p>
-      서울대학교 인공지능전공에서 지상로봇의 야지 자율항법과 군사 임무 적용을 연구하고 있습니다.
-      군 지상작전 운용 경험을 바탕으로, 실제 작전 환경의 제약 조건과 로보틱스 실증·시험평가를 연결하는 데 관심을 두고 있습니다.
+      서울대학교 협동과정 인공지능전공에서 월드 모델(World Model), Vision-Language-Action (VLA) 모델,
+      로보틱스 및 AI 안전성·강건성을 연구하고 있습니다.
+      특히 실제 작전·야지 환경의 제약 조건과 지상로봇 실증·시험평가를 연결하는 연구에 관심을 두고 있습니다.
     </p>
   </section>
 
   <section>
     <h2>Research Interests</h2>
     <ul>
+      <li>World Model, Vision-Language-Action (VLA) Model, Robotics</li>
+      <li>AI Safety &amp; Robustness under Sensing Degradation</li>
       <li>지상로봇(사족보행로봇·UGV)의 군사 임무 적용 및 시험평가 체계</li>
-      <li>비정형 야지 환경에서의 Vision-Language Navigation (VLN) 및 실로봇(Unitree Go2) 검증</li>
-      <li>시각 열화·적대 조건에서의 실패 진단 및 다계층 수습</li>
     </ul>
   </section>
 
   <section>
-    <h2>Presentations</h2>
+    <h2>Publications &amp; Presentations</h2>
+
+    <div class="pub-item">
+      <div class="pub-title">공격 가능성 기반 진단 지표를 이용한 다중 에이전트 강화학습 전투 행동의 전술적 분석</div>
+      <div class="pub-venue">정보과학회논문지 (소프트웨어 및 응용, SA), 2027년 1월 게재 예정 (Accepted)</div>
+    </div>
+
+    <div class="pub-item">
+      <div class="pub-title">Beyond Task Success: Stage-Wise Reliability of World Model Planning under Sensing Degradation</div>
+      <div class="pub-authors"><u>GeonMyeong Lee</u>, Byoung-Tak Zhang</div>
+      <div class="pub-venue">NeurIPS 2026 Workshop: Robot Learning with World Models — Capabilities, Frontiers, and Challenges</div>
+    </div>
+
     <div class="pub-item">
       <div class="pub-title">제원표가 말하지 않는 것: 지상로봇의 군사 임무 적용을 위한 핵심 과제</div>
       <div class="pub-en">Beyond the Spec Sheet: Key Challenges in Deploying Ground Robots for Military Missions</div>
@@ -196,6 +250,44 @@ footer{
         <a href="./mrs2026-p1-03/P1-03_references_5p.pdf" target="_blank">[참고문헌 별지 PDF]</a>
       </div>
     </div>
+
+    <div class="pub-item">
+      <div class="pub-title">Tactical Diagnostic Metrics for Multi-Agent Reinforcement Learning Motivated by Lanchester’s Law</div>
+      <div class="pub-venue">한국컴퓨터종합학술대회 (KCC 2026) <span class="pub-award">· 우수논문상 (Best Paper)</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <ul class="cv-list">
+      <li>
+        <div class="cv-main">
+          <div class="org">서울대학교 (Seoul National University)</div>
+          <div class="sub">협동과정 인공지능전공 석사과정</div>
+        </div>
+        <div class="cv-date">2026.02 – 현재</div>
+      </li>
+      <li>
+        <div class="cv-main">
+          <div class="org">육군사관학교 (Korea Military Academy)</div>
+          <div class="sub">무기체계공학 · 군사학 학사</div>
+        </div>
+        <div class="cv-date">2012.02 – 2016.02</div>
+      </li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <ul class="cv-list">
+      <li>
+        <div class="cv-main">
+          <div class="org">대한민국 육군 (Republic of Korea Army)</div>
+          <div class="sub">기갑·기계화보병·보병부대 지휘관 및 참모 복무 (육군기계화학교 초군반·고군반 성적 A)</div>
+        </div>
+        <div class="cv-date">2016.03 – 2026.03</div>
+      </li>
+    </ul>
   </section>
 
   <section>
@@ -203,13 +295,12 @@ footer{
     <ul class="info-list">
       <li><span class="k">소속</span>서울대학교 협동과정 인공지능전공</li>
       <li><span class="k">이메일</span><a href="mailto:gmlee729@snu.ac.kr">gmlee729@snu.ac.kr</a></li>
-      <li><span class="k">연락처</span><a href="tel:010-5416-0168">010-5416-0168</a></li>
       <li><span class="k">GitHub</span><a href="https://github.com/LGMpr" target="_blank" rel="noopener">github.com/LGMpr</a></li>
     </ul>
   </section>
 
   <footer>
-    Last updated: Dec 2026 · Geonmyeong Lee
+    Last updated: Dec 2026 · GeonMyeong Lee
   </footer>
 
 </div>
