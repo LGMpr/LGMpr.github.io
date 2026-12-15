@@ -16,11 +16,6 @@ body{
   word-break:keep-all;
   -webkit-font-smoothing:antialiased;
 }
-.container{
-  max-width:720px;
-  margin:0 auto;
-  padding:52px 24px 72px;
-}
 a{
   color:#1a4d80;
   text-decoration:none;
@@ -29,41 +24,73 @@ a:hover{
   text-decoration:underline;
 }
 
-header{
-  padding-bottom:22px;
-  border-bottom:1px solid #e5e7eb;
-  margin-bottom:32px;
+.layout{
+  max-width:940px;
+  margin:0 auto;
+  padding:56px 28px 72px;
+  display:grid;
+  grid-template-columns:230px 1fr;
+  column-gap:56px;
+  align-items:start;
 }
-header h1{
+
+/* Left Sidebar */
+.sidebar{
+  position:sticky;
+  top:52px;
+}
+.sidebar h1{
   margin:0;
-  font-size:26px;
+  font-size:24px;
   font-weight:700;
   letter-spacing:-0.02em;
   color:#111111;
+  line-height:1.25;
 }
-header h1 span{
-  font-size:16px;
+.sidebar .en-name{
+  margin-top:3px;
+  font-size:15px;
   font-weight:400;
   color:#666666;
-  margin-left:8px;
 }
-header .aff{
-  margin:6px 0 0;
-  font-size:15px;
+.sidebar .aff{
+  margin:14px 0 0;
+  font-size:14px;
+  line-height:1.55;
   color:#444444;
 }
-header .contact-inline{
-  margin:10px 0 0;
-  font-size:14px;
-  color:#555555;
+.sidebar .divider{
+  height:1px;
+  background:#e5e7eb;
+  margin:18px 0;
 }
-header .contact-inline span.sep{
-  margin:0 8px;
-  color:#cccccc;
+.sidebar .meta-list{
+  list-style:none;
+  padding:0;
+  margin:0;
+  font-size:13.8px;
+}
+.sidebar .meta-list li{
+  margin-bottom:7px;
+  color:#444444;
+}
+.sidebar .meta-list .k{
+  display:block;
+  font-size:11.8px;
+  color:#888888;
+  line-height:1.3;
+  margin-bottom:1px;
 }
 
+/* Main Content */
+.content{
+  min-width:0;
+}
 section{
   margin-bottom:34px;
+}
+section:last-of-type{
+  margin-bottom:0;
 }
 section h2{
   margin:0 0 14px;
@@ -164,21 +191,6 @@ li{
   white-space:nowrap;
 }
 
-.info-list{
-  list-style:none;
-  padding:0;
-  margin:0;
-}
-.info-list li{
-  margin-bottom:5px;
-  font-size:14.5px;
-}
-.info-list .k{
-  display:inline-block;
-  width:68px;
-  color:#666666;
-}
-
 footer{
   margin-top:44px;
   padding-top:16px;
@@ -187,121 +199,151 @@ footer{
   color:#888888;
 }
 
-@media (max-width:560px){
-  .container{ padding:34px 18px 56px; }
-  header h1 span{ display:block; margin-left:0; margin-top:2px; }
-  .cv-list li{ flex-direction:column; gap:2px; }
+@media (max-width:760px){
+  .layout{
+    grid-template-columns:1fr;
+    row-gap:28px;
+    padding:34px 20px 56px;
+  }
+  .sidebar{
+    position:static;
+    padding-bottom:20px;
+    border-bottom:1px solid #e5e7eb;
+  }
+  .sidebar .divider{
+    margin:14px 0;
+  }
+  .sidebar .meta-list{
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px 20px;
+  }
+  .sidebar .meta-list li{
+    margin-bottom:0;
+  }
+  .cv-list li{
+    flex-direction:column;
+    gap:2px;
+  }
 }
 </style>
 </head>
 <body>
-<div class="container">
+<div class="layout">
 
-  <header>
-    <h1>이건명<span>GeonMyeong Lee</span></h1>
-    <p class="aff">서울대학교 협동과정 인공지능전공 석사과정</p>
-    <p class="contact-inline">
-      <a href="mailto:gmlee729@snu.ac.kr">gmlee729@snu.ac.kr</a>
-      <span class="sep">·</span>
-      <a href="https://github.com/LGMpr" target="_blank" rel="noopener">GitHub</a>
+  <aside class="sidebar">
+    <h1>이건명</h1>
+    <div class="en-name">GeonMyeong Lee</div>
+    <p class="aff">
+      서울대학교<br>
+      협동과정 인공지능전공 석사과정
     </p>
-  </header>
-
-  <section>
-    <h2>About</h2>
-    <p>
-      서울대학교 협동과정 인공지능전공에서 월드 모델(World Model), Vision-Language-Action (VLA) 모델,
-      로보틱스 및 AI 안전성·강건성을 연구하고 있습니다.
-      특히 실제 작전·야지 환경의 제약 조건과 지상로봇 실증·시험평가를 연결하는 연구에 관심을 두고 있습니다.
-    </p>
-  </section>
-
-  <section>
-    <h2>Research Interests</h2>
-    <ul>
-      <li>World Model, Vision-Language-Action (VLA) Model, Robotics</li>
-      <li>AI Safety &amp; Robustness under Sensing Degradation</li>
-      <li>지상로봇(사족보행로봇·UGV)의 군사 임무 적용 및 시험평가 체계</li>
+    <div class="divider"></div>
+    <ul class="meta-list">
+      <li>
+        <span class="k">Email</span>
+        <a href="mailto:gmlee729@snu.ac.kr">gmlee729@snu.ac.kr</a>
+      </li>
+      <li>
+        <span class="k">GitHub</span>
+        <a href="https://github.com/LGMpr" target="_blank" rel="noopener">github.com/LGMpr</a>
+      </li>
+      <li>
+        <span class="k">MRS 2026 (P1-03)</span>
+        <a href="./mrs2026-p1-03/">참고문헌 별지</a> · <a href="./mrs2026-p1-03/poster/">포스터</a>
+      </li>
     </ul>
-  </section>
+  </aside>
 
-  <section>
-    <h2>Publications &amp; Presentations</h2>
+  <main class="content">
+    <section>
+      <h2>About</h2>
+      <p>
+        서울대학교 협동과정 인공지능전공에서 월드 모델(World Model), Vision-Language-Action (VLA) 모델,
+        Vision-Language Navigation (VLN), 로보틱스 및 AI 안전성·강건성을 연구하고 있습니다.
+        특히 실제 작전·야지 환경의 제약 조건과 지상로봇 실증을 연결하는 연구에 관심을 두고 있습니다.
+      </p>
+    </section>
 
-    <div class="pub-item">
-      <div class="pub-title">공격 가능성 기반 진단 지표를 이용한 다중 에이전트 강화학습 전투 행동의 전술적 분석</div>
-      <div class="pub-venue">정보과학회논문지 (소프트웨어 및 응용, SA), 2027년 1월 게재 예정 (Accepted)</div>
-    </div>
+    <section>
+      <h2>Research Interests</h2>
+      <ul>
+        <li>World Model, Vision-Language-Action (VLA) Model, Robotics</li>
+        <li>Vision-Language Navigation (VLN)</li>
+        <li>AI Safety &amp; Robustness</li>
+        <li>지상로봇(사족보행로봇·UGV)의 군사 임무 적용</li>
+      </ul>
+    </section>
 
-    <div class="pub-item">
-      <div class="pub-title">Beyond Task Success: Stage-Wise Reliability of World Model Planning under Sensing Degradation</div>
-      <div class="pub-authors"><u>GeonMyeong Lee</u>, Byoung-Tak Zhang</div>
-      <div class="pub-venue">NeurIPS 2026 Workshop: Robot Learning with World Models — Capabilities, Frontiers, and Challenges</div>
-    </div>
+    <section>
+      <h2>Publications &amp; Presentations</h2>
 
-    <div class="pub-item">
-      <div class="pub-title">제원표가 말하지 않는 것: 지상로봇의 군사 임무 적용을 위한 핵심 과제</div>
-      <div class="pub-en">Beyond the Spec Sheet: Key Challenges in Deploying Ground Robots for Military Missions</div>
-      <div class="pub-authors"><u>이건명</u>, 이강훈, 백승원, 김현준, 조창현, 김성돈, 장병탁</div>
-      <div class="pub-venue">제6회 국방로봇학회 학술대회 (MRS 2026), Poster P1-03</div>
-      <div class="pub-links">
-        <a href="./mrs2026-p1-03/poster/">[Poster]</a>
-        <a href="./mrs2026-p1-03/">[References &amp; Conditions]</a>
-        <a href="./mrs2026-p1-03/P1-03_references_5p.pdf" target="_blank">[참고문헌 별지 PDF]</a>
+      <div class="pub-item">
+        <div class="pub-title">공격 가능성 기반 진단 지표를 이용한 다중 에이전트 강화학습 전투 행동의 전술적 분석</div>
+        <div class="pub-venue">정보과학회논문지 (소프트웨어 및 응용, SA), 2027.01 게재 예정 (Accepted)</div>
       </div>
-    </div>
 
-    <div class="pub-item">
-      <div class="pub-title">Tactical Diagnostic Metrics for Multi-Agent Reinforcement Learning Motivated by Lanchester’s Law</div>
-      <div class="pub-venue">한국컴퓨터종합학술대회 (KCC 2026) <span class="pub-award">· 우수논문상 (Best Paper)</span></div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Education</h2>
-    <ul class="cv-list">
-      <li>
-        <div class="cv-main">
-          <div class="org">서울대학교 (Seoul National University)</div>
-          <div class="sub">협동과정 인공지능전공 석사과정</div>
+      <div class="pub-item">
+        <div class="pub-title">제원표가 말하지 않는 것: 지상로봇의 군사 임무 적용을 위한 핵심 과제</div>
+        <div class="pub-en">Beyond the Spec Sheet: Key Challenges in Deploying Ground Robots for Military Missions</div>
+        <div class="pub-authors"><u>이건명</u>, 이강훈, 백승원, 김현준, 조창현, 김성돈, 장병탁</div>
+        <div class="pub-venue">제6회 국방로봇학회 학술대회 (MRS 2026), Poster P1-03, 2026.12</div>
+        <div class="pub-links">
+          <a href="./mrs2026-p1-03/poster/">[Poster]</a>
+          <a href="./mrs2026-p1-03/">[References &amp; Conditions]</a>
+          <a href="./mrs2026-p1-03/P1-03_references_5p.pdf" target="_blank">[참고문헌 별지 PDF]</a>
         </div>
-        <div class="cv-date">2026.02 – 현재</div>
-      </li>
-      <li>
-        <div class="cv-main">
-          <div class="org">육군사관학교 (Korea Military Academy)</div>
-          <div class="sub">무기체계공학 · 군사학 학사</div>
-        </div>
-        <div class="cv-date">2012.02 – 2016.02</div>
-      </li>
-    </ul>
-  </section>
+      </div>
 
-  <section>
-    <h2>Experience</h2>
-    <ul class="cv-list">
-      <li>
-        <div class="cv-main">
-          <div class="org">대한민국 육군 (Republic of Korea Army)</div>
-          <div class="sub">기갑·기계화보병·보병부대 지휘관 및 참모 복무 (육군기계화학교 초군반·고군반 성적 A)</div>
-        </div>
-        <div class="cv-date">2016.03 – 2026.03</div>
-      </li>
-    </ul>
-  </section>
+      <div class="pub-item">
+        <div class="pub-title">Beyond Task Success: Stage-Wise Reliability of World Model Planning under Sensing Degradation</div>
+        <div class="pub-authors"><u>GeonMyeong Lee</u>, Byoung-Tak Zhang</div>
+        <div class="pub-venue">NeurIPS 2026 Workshop: Robot Learning with World Models — Capabilities, Frontiers, and Challenges, 2026.12</div>
+      </div>
 
-  <section>
-    <h2>Contact</h2>
-    <ul class="info-list">
-      <li><span class="k">소속</span>서울대학교 협동과정 인공지능전공</li>
-      <li><span class="k">이메일</span><a href="mailto:gmlee729@snu.ac.kr">gmlee729@snu.ac.kr</a></li>
-      <li><span class="k">GitHub</span><a href="https://github.com/LGMpr" target="_blank" rel="noopener">github.com/LGMpr</a></li>
-    </ul>
-  </section>
+      <div class="pub-item">
+        <div class="pub-title">Tactical Diagnostic Metrics for Multi-Agent Reinforcement Learning Motivated by Lanchester’s Law</div>
+        <div class="pub-venue">한국컴퓨터종합학술대회 (KCC 2026), 2026.06 <span class="pub-award">· 우수논문상 (Best Paper)</span></div>
+      </div>
+    </section>
 
-  <footer>
-    Last updated: Dec 2026 · GeonMyeong Lee
-  </footer>
+    <section>
+      <h2>Education</h2>
+      <ul class="cv-list">
+        <li>
+          <div class="cv-main">
+            <div class="org">서울대학교 (Seoul National University)</div>
+            <div class="sub">협동과정 인공지능전공 석사과정</div>
+          </div>
+          <div class="cv-date">2026.02 – 현재</div>
+        </li>
+        <li>
+          <div class="cv-main">
+            <div class="org">육군사관학교 (Korea Military Academy)</div>
+            <div class="sub">무기체계공학 · 군사학 학사</div>
+          </div>
+          <div class="cv-date">2012.02 – 2016.02</div>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <ul class="cv-list">
+        <li>
+          <div class="cv-main">
+            <div class="org">대한민국 육군 (Republic of Korea Army)</div>
+            <div class="sub">기계화보병·보병부대 지휘관 및 참모 복무 (육군기계화학교 초군반·고군반 <span style="white-space:nowrap">성적 A</span>)</div>
+          </div>
+          <div class="cv-date">2016.03 – 2026.03</div>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      Last updated: Dec 2026 · GeonMyeong Lee
+    </footer>
+  </main>
 
 </div>
 </body>
