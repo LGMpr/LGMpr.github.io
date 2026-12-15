@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P1-03 참고문헌 및 시험조건 별지 | 제6회 국방로봇학회</title>
+<style>
+:root{
+  --navy:#1F4E79; --deep:#0F2A44; --ink:#1A2B3C; --sub:#4D5F72;
+  --bg:#F6F9FC; --card:#FFFFFF; --tint:#EEF4FA; --tint2:#E1ECF7;
+  --rule:#C4D4E4; --hair:#E1E9F2;
+  --amberbg:#FBF2E1; --teal:#196662; --tealbg:#E8F4F3;
+  --slate:#495A6C; --slatebg:#EFF2F5; --plum:#683F7A; --plumbg:#F4EEF7;
+}
+*{ box-sizing:border-box; }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  font-size:14px; line-height:1.58; word-break:keep-all;
+}
+.wrap{ max-width:1060px; margin:0 auto; padding:18px 14px 48px; }
+.top{
+  background:linear-gradient(135deg,#0F2A44 0%,#1F4E79 68%,#346A9B 100%);
+  color:#fff; border-radius:12px; padding:20px 22px; margin-bottom:14px;
+}
+.top .kicker{ font-size:0.82rem; font-weight:700; color:#C4DDF3; margin-bottom:4px; }
+.top h1{ margin:0; font-size:1.35rem; font-weight:800; line-height:1.32; }
+.top .en{ margin-top:4px; font-size:0.88rem; color:#DDEBF7; }
+.top .au{ margin-top:8px; font-size:0.88rem; color:#F2F7FC; font-weight:600; }
+.top .af{ font-size:0.78rem; color:#CBE0F2; margin-top:2px; }
+.actions{ margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; }
+.actions a{
+  display:inline-block; padding:7px 13px; border-radius:8px; text-decoration:none;
+  font-size:0.84rem; font-weight:700;
+}
+.a-main{ background:#fff; color:var(--navy); }
+.a-sub{ background:rgba(255,255,255,0.16); color:#fff; border:1px solid rgba(255,255,255,0.35); }
+
+.controls{
+  position:sticky; top:0; z-index:20;
+  background:rgba(246,249,252,0.95); backdrop-filter:blur(6px);
+  padding:10px 0 8px; margin-bottom:10px; border-bottom:1px solid var(--rule);
+}
+.search-row{ display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+.search-row input{
+  flex:1; padding:9px 12px; border-radius:8px; border:1.5px solid var(--rule);
+  font-size:0.92rem; background:#fff; color:var(--ink);
+}
+.search-row input:focus{ outline:none; border-color:var(--navy); }
+.search-row .cnt{ font-size:0.82rem; color:var(--sub); white-space:nowrap; font-weight:600; }
+.chips{ display:flex; flex-wrap:wrap; gap:6px; }
+.chips a{
+  padding:4px 9px; border-radius:999px; background:#fff; border:1px solid var(--rule);
+  color:var(--navy); text-decoration:none; font-size:0.78rem; font-weight:700;
+}
+.chips a:hover{ background:var(--tint); }
+
+.b{ display:inline-block; font-size:0.72rem; font-weight:700; padding:1px 6px; border-radius:4px; vertical-align:middle; margin-right:3px; }
+.b-peer{ background:#E2EEF9; color:#15436B; }
+.b-pre{ background:var(--amberbg); color:#8B4D0B; border:1px solid #DFC295; }
+.b-gov{ background:var(--tealbg); color:var(--teal); }
+.b-spec{ background:var(--plumbg); color:var(--plum); }
+.b-news{ background:var(--slatebg); color:var(--slate); }
+.b-cmp{ background:#FDECEC; color:#8E2B2B; border:1px solid #E8BEBE; }
+
+.table-card{ background:#fff; border:1px solid var(--rule); border-radius:10px; overflow:hidden; }
+table.refs{ width:100%; border-collapse:collapse; }
+table.refs thead th{
+  background:var(--navy); color:#fff; font-size:0.82rem; padding:10px 10px; text-align:left;
+}
+table.refs thead th.c{ text-align:center; }
+table.refs tbody td{ padding:10px 10px; border-bottom:1px solid var(--hair); vertical-align:top; }
+table.refs tbody tr.odd td{ background:#FAFCFE; }
+table.refs td.no{ text-align:center; font-weight:800; color:var(--navy); white-space:nowrap; width:56px; }
+table.refs td.loc{ text-align:center; font-size:0.78rem; color:var(--sub); font-weight:600; width:92px; }
+table.refs td.bib{ width:44%; }
+table.refs td.bib .t{ font-weight:700; color:var(--deep); }
+table.refs td.bib .subitem{ margin-top:5px; padding-left:8px; border-left:2px solid var(--rule); font-size:0.88rem; }
+table.refs td.cond .note{ color:var(--sub); font-size:0.82rem; }
+tr.sec-row td{
+  background:var(--tint2) !important; color:var(--navy); font-weight:800; font-size:0.88rem;
+  padding:8px 12px; border-top:1px solid var(--rule); border-bottom:1px solid var(--rule);
+}
+tr.sec-row td span{ font-weight:500; color:var(--sub); font-size:0.8rem; margin-left:6px; }
+
+.supp{
+  margin-top:18px; background:#fff; border:1px solid var(--rule); border-top:3px solid var(--navy);
+  border-radius:10px; padding:16px 18px;
+}
+.supp h2{ margin:0 0 8px; font-size:1rem; color:var(--navy); }
+.supp p.desc{ margin:0 0 10px; font-size:0.86rem; color:var(--sub); }
+.supp ul{ margin:0; padding-left:18px; }
+.supp li{ margin-bottom:6px; font-size:0.88rem; }
+.supp .note{ color:var(--sub); font-size:0.82rem; }
+.hidden{ display:none !important; }
+
+@media (max-width:740px){
+  table.refs thead{ display:none; }
+  table.refs, table.refs tbody, table.refs tr, table.refs td{ display:block; width:100% !important; text-align:left !important; }
+  table.refs tbody tr:not(.sec-row){ padding:10px 12px; border-bottom:1px solid var(--rule); }
+  table.refs tbody tr:not(.sec-row) td{ padding:2px 0; border:none; }
+  table.refs td.no{ display:inline-block; margin-right:8px; font-size:0.95rem; }
+  table.refs td.loc{ display:inline-block; background:var(--tint); padding:1px 7px !important; border-radius:4px; margin-bottom:5px; }
+  table.refs td.loc br{ display:none; }
+  table.refs td.cond{ margin-top:6px; padding-top:6px !important; border-top:1px dashed var(--hair) !important; font-size:0.88rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="kicker">2026 제6회 국방로봇학회 학술대회 · P1-03 참고문헌 및 시험조건 별지</div>
+    <h1>제원표가 말하지 않는 것: 지상로봇의 군사 임무 적용을 위한 핵심 과제</h1>
+    <div class="en">Beyond the Spec Sheet: Key Challenges in Deploying Ground Robots for Military Missions</div>
+    <div class="au">이건명¹, 이강훈¹, 백승원², 김현준², 조창현³, 김성돈¹, 장병탁¹#</div>
+    <div class="af">1) 서울대학교 인공지능전공, 2) 육군사관학교 기계·시스템공학과, 3) 국방대학교 AI·로봇학과</div>
+    <div class="actions">
+      <a class="a-main" href="./P1-03_references_5p.pdf" target="_blank">인쇄용 PDF (5쪽)</a>
+      <a class="a-sub" href="./P1-03_references_4p.pdf" target="_blank">압축 PDF (4쪽·양면 2장)</a>
+      <a class="a-sub" href="../">발표자 페이지 →</a>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="search-row">
+      <input id="q" type="search" placeholder="번호([23]), 키워드(Co-RaL, 화생방, Spot, Go2, 기동 등) 검색..." autocomplete="off">
+      <span class="cnt" id="cnt">61건</span>
+    </div>
+    <div class="chips">
+      <a href="#sec-1">1구역 [1–6]</a>
+      <a href="#sec-2">2구역 [7–10]</a>
+      <a href="#sec-3">① 기동 [11–18]</a>
+      <a href="#sec-4">② 감지 [19–27]</a>
+      <a href="#sec-5">③ 지속 [28–36]</a>
+      <a href="#sec-6">④ 자율 [37–47]</a>
+      <a href="#sec-7">⑤ 보안 [48–58]</a>
+      <a href="#sec-8">4구역 [59–61]</a>
+      <a href="#supp">보조 [S1–S5]</a>
+    </div>
+  </div>
+
+  <div class="table-card">
+    <table class="refs">
+      <thead>
+        <tr>
+          <th class="c">번호</th>
+          <th class="c">위치</th>
+          <th>서지 정보</th>
+          <th>핵심 시험 조건 · 주요 수치 · 확인 범위</th>
+        </tr>
+      </thead>
+      <tbody>
+
+    <!-- ═══ 1구역 ═══ -->
+    <tr class="sec-row" id="sec-1"><td colspan="4">1구역 Introduction — 제원표에 나타나지 않는 것 첫 등장 출처 <span>[1]–[6]</span></td></tr>
+
+    <tr>
+      <td class="no">[1]</td>
+      <td class="loc">1구역<br>3구역 ①-02</td>
+      <td class="bib"><span class="b b-news">현장 보도</span> 아이뉴스24, 무인이동체산업엑스포(2026-08-26) 현장 취재 보도(LIG D&amp;A 부스 관계자 설명), 2026-09-01.</td>
+      <td class="cond">Ghost Robotics Vision 60(본체 50 kg) 기준 평지 적재 20 kg 이상 vs 오르막·험지 주행 시 권장 탑재 중량 <b>10 kg 수준</b>. <span class="note">[기사 원문 확인]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[2]</td>
+      <td class="loc">1구역<br>3구역 ③-11</td>
+      <td class="bib"><span class="b b-spec">제조사 제원</span> Ghost Robotics, <span class="t">Vision 60 Q-UGV Official Product Specifications</span>.</td>
+      <td class="cond">작동 온도 −40~55°C, <b>−20°C 미만 냉간 시동 불가</b>, <b>0°C 미만 배터리 충전 불가</b>, IP67, 0.9 m/s 연속 보행 3.15시간(10 km)·대기 21시간. <span class="note">[제조사 원문 확인]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[3]</td>
+      <td class="loc">1구역</td>
+      <td class="bib"><span class="b b-news">현장 보도</span> <span class="b b-cmp">비교 사례</span> Cohen, R. S., "Army creates new formations to test autonomous warfare" (Brig. Gen. Tony Gibbs 발언, AUSA 2026), <i>Federal News Network</i>, 2026-10-14.</td>
+      <td class="cond">미 육군 자율 지상차량 비교 시험에서 주행 오판에 따른 전복·진흙 고착 등으로 <b>임무 5회 중 1회 비상 정지</b> 종료 언급(기자 요약; 원 시험명·기종·표본 수 비공개). <span class="note">[기사 원문 확인]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[4]</td>
+      <td class="loc">1구역</td>
+      <td class="bib"><span class="b b-gov">공식·보도 묶음</span> <span class="b b-cmp">UGV 비교 사례</span> 우크라이나 보급 UGV 투입 규모·자율·손실(부대·출처별 분리):
+        <div class="subitem"><b>4a.</b> 우크라이나 국방부·Brave1 DELTA 집계 발표, 2026-11-06 및 11-11.</div>
+        <div class="subitem"><b>4b.</b> <i>Militarnyi</i>, 제2 하르티아 군단 Lava 연대 UGV 대대장 "Matematyk" 인터뷰 보도, 2026-10-28.</div>
+        <div class="subitem"><b>4c.</b> Radio Khartiia, 제2 하르티아 군단 UGV 부대장 "Matematyk" 인터뷰, 2026-01-03.</div>
+        <div class="subitem"><b>4d.</b> BBC News, 포크로우스크·미르노흐라드 UGV 보급 취재(제7군단·제5여단), 2025-11-23.</div>
+      </td>
+      <td class="cond">
+        <b>4a:</b> 2026년 1~10월 군수·후송 합계 <b>171,000회 이상</b>(표 합계 171,253회, 10월 31,398회; 손실률·세부 조건 비공개).<br>
+        <b>4b:</b> 하르키우 전구 약 <b>20 km</b> 보급(제목 19 km) 중 <b>93% 자율</b>(수동 1.4 km); 사전 LiDAR 경로 스캔 전제.<br>
+        <b>4c:</b> 군수 UGV 평균 수명 <b>9~10회 출동</b>(최대 위협: 광섬유 FPV 매복).<br>
+        <b>4d:</b> 포크로우스크 보급의 약 90%를 UGV가 담당하나 평균 <b>3대 중 1대만 목표 도착</b>. <span class="note">[4건 원문 대조; 서로 다른 부대·전구 수치임]</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="no">[5]</td>
+      <td class="loc">1구역<br>3구역 ③-12</td>
+      <td class="bib"><span class="b b-gov">공식문서</span> <span class="b b-cmp">비교 사례</span> U.S. Army 21st Theater Sustainment Command, <span class="t">Testing emerging sustainment systems for the modern battlefield at Kinetic Reach</span> (독일 Baumholder, 2026-11-10~20), U.S. Army 공식 기사, 2026-11-21.</td>
+      <td class="cond">야전 발전·무인체계 재충전·자동 지상 회수 병사 평가에서 <b>현장 운용 편의성, 문제 현장 수정 가능성, 대규모 기술지원 없는 병사 자가 정비 가능 여부</b>를 평가 기준으로 제시. <span class="note">[원문·재게시본 확인]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[6]</td>
+      <td class="loc">1구역<br>3구역 ③-12</td>
+      <td class="bib"><span class="b b-news">현장 보도</span> <span class="b b-cmp">UGV 비교 사례</span> <i>UNITED24 Media</i>, 우크라이나 제93기계화여단 UGV 정비병 "Chika" 인터뷰 보도, 2026-12-04.</td>
+      <td class="cond">UGV가 하루 2~3회 출동하나 전투 임무 1회 복귀마다 체인 이완과 진흙·흙먼지 막힘이 누적되어 <b>정비병이 하루 종일 정비</b>해야 다음 출동 가능. <span class="note">[기사 원문 확인]</span></td>
+    </tr>
+
+    <!-- ═══ 2구역 ═══ -->
+    <tr class="sec-row" id="sec-2"><td colspan="4">2구역 Method — 문헌 검토 및 분석 체계 첫 등장 출처 <span>[7]–[10]</span></td></tr>
+
+    <tr>
+      <td class="no">[7]</td>
+      <td class="loc">2구역<br>3구역 ②-09<br>3구역 ⑤-19<br>4구역 ①</td>
+      <td class="bib"><span class="b b-gov">기술보고서</span> Kessens, C. C., Pusey, J., Gart, S., et al., <span class="t">Limbed Robotics for Military Operations</span>, U.S. Army DEVCOM Army Research Laboratory, Technical Report ARL-TR-10043, Jan. 2025.</td>
+      <td class="cond">§2 역량(p.2–11) → §3 군사 역할 13개(p.12–21; <b>§3.4 CBRN 정찰·탐지·오염물 취급, p.14</b>) → §4 한계(p.21–32; §4.1.2 능동 센서 에너지 방출, p.23; <b>§4.2.1 신호 노출·감청·표적화 저감을 위한 통신 최소화, p.27</b>). <b>미 육군 공식 입장 아님</b>(PDF p.2 면책 문구). <span class="note">[원문 PDF 확인]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[8]</td>
+      <td class="loc">2구역</td>
+      <td class="bib"><span class="b b-peer">논문</span> Wu, L., Chow, C.-O., Wong, W. R., Chuah, J. H., Kanesan, J., &amp; Zhang, M., <span class="t">AI-driven quadruped robots: from fundamental locomotion to advanced biomimetic behaviors</span>, <i>Frontiers in Neurorobotics</i>, 20:1855550, Jul. 2026.</td>
+      <td class="cond">사족보행로봇 문헌 <b>287편</b> 종설. 보행·고급 동작·신뢰성·효율성·HRI 기술 분류 및 §2.3 Table 2 기반 근거 평가 체계 제시. <span class="note">[원문 확인]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[9]</td>
+      <td class="loc">2구역</td>
+      <td class="bib"><span class="b b-pre">프리프린트</span> Sabouri, M., <span class="t">Cybersecurity of Teleoperated Quadruped Robots: A Systematic Survey of Vulnerabilities, Threats, and Open Defense Gaps</span>, arXiv:2602.23404, Feb. 2026.</td>
+      <td class="cond"><b>프리프린트(동료심사 전).</b> 원격조종 사족로봇 대상 6계층 공격 분류·방어 성숙도·연구 공백 정리(물리·전술 피탐지성은 ARL-TR-10043[7]과 병기 보완). <span class="note">[원문 확인]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[10]</td>
+      <td class="loc">2구역</td>
+      <td class="bib"><span class="b b-peer">논문</span> Martins, J. F., Lopes, M. S., &amp; Silva, M. F., <span class="t">Autonomous Industrial Inspection with Quadruped Robots: A Systematic Literature Review</span>, <i>Robotics</i>, 15(10):204, Oct. 2026. DOI 10.3390/robotics15100204.</td>
+      <td class="cond">산업용 자율 검사 사족로봇 <b>32편</b> 체계적 문헌고찰(SLR). 검증 방법·운용자 개입 보고(1/32) 등 보고 편중 지적(산업 검사 연구 범위 한정). <span class="note">[원문 확인]</span></td>
+    </tr>
+
+    <!-- ═══ 3구역 ① 전장 기동 ═══ -->
+    <tr class="sec-row" id="sec-3"><td colspan="4">3구역 ① 전장 기동 — 첫 등장 출처 <span>[11]–[18]</span></td></tr>
+
+    <tr>
+      <td class="no">[11]</td>
+      <td class="loc">3구역 ①-01<br>3구역 ①-02</td>
+      <td class="bib"><span class="b b-peer">논문</span> Lee, J., Hwangbo, J., Wellhausen, L., Koltun, V., &amp; Hutter, M., <span class="t">Learning quadrupedal locomotion over challenging terrain</span>, <i>Science Robotics</i>, 5(47):eabc5986, 2020 (arXiv:2010.11251).</td>
+      <td class="cond">ANYmal 실물 시험(§2 Table 1·Fig. 3D–E). 숲 진흙 평균 속도 <b>0.338 m/s</b> vs 기준 제어기 0.197 m/s(약 1.7배, 성공 구간 기준). 별도 실내 실험에서 <b>10 kg 적재·13.4 cm 단차</b> 통과(진흙·하중 동시 미시험). <span class="note">[원문 대조]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[12]</td>
+      <td class="loc">3구역 ①-01</td>
+      <td class="bib"><span class="b b-peer">논문</span> Choi, S., Ji, G., Park, J., Kim, H., Mun, J., Lee, J. H., &amp; Hwangbo, J., <span class="t">Learning quadrupedal locomotion on deformable terrain</span>, <i>Science Robotics</i>, 8(74):eade2256, Jan. 2023.</td>
+      <td class="cond">KAIST Raibo 실물 시험. 입상체(granular media) 지면 모델 학습 후 디딤 동안 발이 완전히 묻히는 해변 모래에서 최고 <b>3.03 m/s</b> 주행(무하중 기준). <span class="note">[공식 초록·KAIST 발표 확인; 저널 본문 미열람]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[13]</td>
+      <td class="loc">3구역 ①-01</td>
+      <td class="bib"><span class="b b-peer">논문</span> Lee, M., Lee, J. H., Hwangbo, J., Kim, H., Kim, J. T., Park, S., &amp; Cho, J., <span class="t">Learning Quadrupedal Locomotion for a Heavy Hydraulic Robot Using an Actuator Model</span>, <i>IEEE Robotics and Automation Letters</i>, 10(12):12421–12428, 2025 (arXiv:2601.11143). DOI 10.1109/LRA.2025.3623024.</td>
+      <td class="cond">300 kg 이상 대형 유압 바퀴-다리 복합 기체(§III-A·§IV-B). 바퀴 구동을 비활성화하고 <b>외부 유압 펌프 공급</b> 조건에서 <b>실내 평지 약 30 m</b> 학습 보행 시연(독립 전원·야지 미시험). <span class="note">[저자 공개본 대조]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[14]</td>
+      <td class="loc">3구역 ①-03<br>3구역 ⑤-19<br>4구역 ①</td>
+      <td class="bib"><span class="b b-news">현장 보고</span> Segars, H., &amp; Rovira, E., <span class="t">Earning a Spot on the Team: Autonomy, Trust, and the Future of Warfare</span>, Modern War Institute at West Point, 2026-03-02.</td>
+      <td class="cond">미 육사 하계 생도 훈련(357명 대상 연구 기반 기고, 습격·공격 레인). 연구자가 생도 음성 명령에 맞춰 뒤에서 원격조종(Wizard-of-Oz) 모사. 수풀 구간에서 <b>"too loud, too slow", "slower than our pace"</b> 불만으로 사용 중단. <span class="note">[기사 원문 확인]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[15]</td>
+      <td class="loc">3구역 ①-03<br>3구역 ②-07<br>3구역 ④-18<br>4구역 ①</td>
+      <td class="bib"><span class="b b-peer">논문</span> Tranzatto, M., et al., <span class="t">Team CERBERUS Wins the DARPA Subterranean Challenge: Technical Overview and Lessons Learned</span>, <i>Field Robotics</i>, 4:249–312, 2024 (arXiv:2207.04914). DOI 10.55417/fr.2024009.</td>
+      <td class="cond">DARPA SubT 결선(60분, 감독자 1명, ANYmal C 4대·드론 2대·유선 로버 1대, 23점 우승). 1 m/s 이상 가능했으나 감지 안정성 위해 <b>결선 속도 0.7 m/s 제한</b>(§5.1, p.54). 인공 연기 구간 다중 센서(LiDAR·관성 등) 통과(Fig. 33). 동적 장애물에 막힌 통신권 밖 ANYmal 1대 라운드 종료까지 고립, 연결 기체만 감독 개입 재개(§4 Planning challenges·Fig. 30). <span class="note">[원문 확인]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[16]</td>
+      <td class="loc">3구역 ①-03</td>
+      <td class="bib"><span class="b b-peer">논문</span> Miki, T., Lee, J., Hwangbo, J., Wellhausen, L., Koltun, V., &amp; Hutter, M., <span class="t">Learning robust perceptive locomotion for quadrupedal robots in the wild</span>, <i>Science Robotics</i>, 7(62):eabk2822, 2022 (arXiv:2201.08117).</td>
+      <td class="cond">ANYmal C 실물 산행 실증(§2·Fig. 2). 알프스 등산로 <b>2.2 km를 낙상 없이 78분 완주</b>(정상 31분)했으나, 도중 <b>발 덮개(foot cover) 재부착과 배터리 교체</b> 현장 조치 수행. <span class="note">[저자 공개본 대조]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[17]</td>
+      <td class="loc">3구역 ①-03</td>
+      <td class="bib"><span class="b b-news">현장 보도</span> 조선일보, DMZ 지뢰 사고 현장 조사 전 다족보행로봇 사전 시험(합참 관계자 발언), 2026-10-01.</td>
+      <td class="cond">2024년 도입된 도심 대테러용 다족로봇을 DMZ 사전 시험(2026-09-26)에 투입했으나 <b>경사·수풀로 성과 달성이 어렵다고 판단해 중단</b>; 개발 당시 요구성능(ROC)에 산악지형 조건 미포함. <span class="note">[기사 원문 대조]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[18]</td>
+      <td class="loc">3구역 ①-04</td>
+      <td class="bib"><span class="b b-pre">프리프린트</span> Kirdwichai, N., &amp; Tarapore, D., <span class="t">ForEnt: A Multi-Modal Dataset for Characterizing Quadruped Robot Entrapments in Forest Environments</span>, arXiv:2606.19675v1, 2026.</td>
+      <td class="cond"><b>프리프린트.</b> Unitree Go2 Edu, 영국 Southampton 숲 8곳 약 1.7 km 원격조종 11시퀀스 고장 수집(§III–IV·Table III). 이동 장애 <b>69건</b>: 가지 등 걸림 <b>33건</b>, 식생 얽힘 <b>21건</b>, 몸통 걸침 10건, 연약지반 침하 5건. 얽힌 기체는 운용자가 직접 이동·해제(실험실 관절 감각 탈출 대비는 부록 [S1] 참조). <span class="note">[원문 대조]</span></td>
+    </tr>
+
+    <!-- ═══ 3구역 ② 감지·상황인식 ═══ -->
+    <tr class="sec-row" id="sec-4"><td colspan="4">3구역 ② 감지·상황인식 — 첫 등장 출처 <span>[19]–[27]</span></td></tr>
+
+    <tr>
+      <td class="no">[19]</td>
+      <td class="loc">3구역 ②-05<br>3구역 ④-18</td>
+      <td class="bib"><span class="b b-gov">공식문서 묶음</span> DARPA Triage Challenge 공식 자료(문서별 분리):
+        <div class="subitem"><b>19a.</b> DARPA, <span class="t">DARPA Triage Challenge — Event 2 Systems Competition Results</span>, Sep. 2025.</div>
+        <div class="subitem"><b>19b.</b> DARPA, <span class="t">DARPA Triage Challenge Finals Team Operations Guide</span> (및 Systems Competition Rules, Event 3 Final), Sep.–Oct. 2026.</div>
+      </td>
+      <td class="cond">
+        <b>19a:</b> 2차 대회 2개 코스(Night Ambush / C130 Crash; 암흑·연기·총성·폭발음)에서 같은 팀 점수가 <b>2~3배 차이</b>(DART 536 vs 192, UAS-DTU 109 vs 278 등).<br>
+        <b>19b:</b> 결선 System Check에서 <b>통신 두절 시 안전 기능(fail-safe) 시연</b>을 요구하되 구체 동작은 팀 재량에 위임. <span class="note">[원문 확인]</span>
+      </td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[20]</td>
+      <td class="loc">3구역 ②-05<br>3구역 ④-14</td>
+      <td class="bib"><span class="b b-pre">프리프린트</span> <span class="b b-cmp">차륜 비교 사례</span> Hughes, J., et al., <span class="t">A Multi-Robot Platform for Robotic Triage Combining Onboard Sensing and Foundation Models</span> (Team PRONTO, UPenn), arXiv:2512.08754, Dec. 2025.</td>
+      <td class="cond"><b>프리프린트(차륜 Clearpath Jackal 비교 사례).</b> 1년차 LLaVA-8B(약 24 GB)가 탑재 VRAM(20 GB)에 안 들어가 기지 전송으로 <b>사상자당 최대 30초 병목</b>(§6.B), 2년차 NVILA-Lite-2B 등으로 온보드화. 주변 온도가 체온에 가까우면 <b>열화상 호흡 측정 실패</b>(§6.A). <span class="note">[원문 대조]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[21]</td>
+      <td class="loc">3구역 ②-05</td>
+      <td class="bib"><span class="b b-news">기관 인터뷰</span> ETRI 웹진, 부준석 연구원 인터뷰(경호 시나리오 통합 현장 실증), 2026년 12월호.</td>
+      <td class="cond">2026년 9월 경호 시나리오 통합 현장 실증에서 복잡한 주변 환경으로 인한 <b>오탐지 발생 및 저감 난제</b> 언급. <span class="note">[웹진 원문 대조]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[22]</td>
+      <td class="loc">3구역 ②-06<br>4구역 ①</td>
+      <td class="bib"><span class="b b-pre">프리프린트</span> Peng, Z., Cao, J., Zhang, Y., &amp; Ma, H., <span class="t">LOVON: Legged Open-Vocabulary Object Navigator</span>, arXiv:2507.06747, Jul. 2025.</td>
+      <td class="cond"><b>프리프린트.</b> 사족로봇 실물(Unitree Go2/B2 계열)로 <b>0.3 / 0.5 / 0.7 m/s</b> 이동 중 배낭·의자·사람 탐지(§IV-C·§VII-B·Figs. 6–7). 보행 모션블러로 YOLO 탐지 누락 다수 → 라플라시안 분산 필터링 시 유효 프레임 약 <b>15%</b>, 이동평균필터 결합 시 <b>25% 증가</b>(mAP 아닌 유효 프레임 비율 지표). <span class="note">[원문 확인]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[23]</td>
+      <td class="loc">3구역 ②-07<br>4구역 ①</td>
+      <td class="bib"><span class="b b-peer">논문</span> Jung, S., Yang, W., &amp; Kim, A., <span class="t">Co-RaL: Complementary Radar-Leg Odometry with 4-DoF Optimization and Rolling Contact</span>, <i>Proc. IEEE/RSJ IROS 2024</i> (arXiv:2407.05820v2). DOI 10.1109/IROS58592.2024.10801960.</td>
+      <td class="cond">GNSS 없는 Spot 실물 + TI AWR1843 4D 레이더 시험(§V Table II, 병진 ATE RMSE, 낮을수록 우수): <b>계단(Stair, 253 m)</b> 다리 단독 2.024 → Co-RaL <b>1.562 m</b>(개선); <b>실내(Under, 227 m)</b> 2.470 → <b>1.685 m</b>(개선); <b>건물(Building)</b> 5.215 → <b>4.922 m</b>(개선); <b>야외 산길(Trail, 230 m)</b> EKF-RIO 10.600 / Co-RaL <b>2.586 m</b> vs 다리 단독 <b>1.943 m</b>(역전). <span class="note">[원문 HTML Table II 확인]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[24]</td>
+      <td class="loc">3구역 ②-08</td>
+      <td class="bib"><span class="b b-peer">논문</span> Mattamala, M., Frey, J., Libera, P., Chebrolu, N., Martius, G., Cadena, C., Hutter, M., &amp; Fallon, M., <span class="t">Wild Visual Navigation: Fast Traversability Learning via Pre-Trained Models and Online Self-Supervision</span>, <i>Autonomous Robots</i>, 49:19, 2025 (초판: Frey et al., <i>RSS 2023</i>, arXiv:2305.08510).</td>
+      <td class="cond">ANYmal 실물 단안 카메라·고유감각 기반 온라인 자기지도 주행가능성 학습. <b>2분 미만</b> 현장 시연(초판 5분 이내) 뒤 숲 목표점 <b>8/8곳 도달</b>(Sec. 5.2.3). 야간·연막·위장 장애물은 미검증. <span class="note">[서지·조사 본문 기록 확인]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[25]</td>
+      <td class="loc">3구역 ②-08</td>
+      <td class="bib"><span class="b b-peer">논문</span> <span class="b b-cmp">UGV 비교 리뷰</span> Bhosale, M., Whitson, J. A., &amp; Jia, Y., <span class="t">A Review of Learning Off-Road Terrain Traversability for Autonomous Ground Vehicles</span>, <i>ASME J. Autonomous Vehicles and Systems</i>, 6(2):020801, Apr. 2026. DOI 10.1115/1.4070847.</td>
+      <td class="cond">오프로드 주행가능성 학습 종설(미 육군 GVSC 공저). 차륜·지반역학(terramechanics) 중심 AGV 문헌·데이터셋 집중 현황 반영. <span class="note">[공식 초록·서지 확인; 유료 본문 미열람]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[26]</td>
+      <td class="loc">3구역 ②-09<br>4구역 ①</td>
+      <td class="bib"><span class="b b-peer">논문</span> 방은석·정상원·임신혁, <span class="t">접경지 건설부지 지뢰 탐지를 위한 사족보행로봇 탑재형 자력탐사시스템 적용성 기초 평가</span>, 대한토목학회논문집, 46(4):377–394, 2026. DOI 10.12652/Ksce.2026.46.4.0377.</td>
+      <td class="cond">원격조종 Unitree Go2 EDU Plus + 플럭스게이트 자력계·RTK-GNSS. 하천 둔치 <b>지표 배치(비매설)</b> 대전차(M15)·대인(M16) 연습탄 <b>8개 전부 탐지</b>, 평균 위치 오차 M15 <b>0.21 m</b>·M16 <b>0.24 m</b>(최대 0.37 m, Table 6). 전진 보행 <b>4.2 Hz 진동(약 500 nT 잡음)</b> → 2 Hz 필터링 뒤에도 약신호 잔류; <b>매설 깊이 조건 미검증</b>. <span class="note">[원문 확인]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[27]</td>
+      <td class="loc">3구역 ②-09</td>
+      <td class="bib"><span class="b b-gov">공식문서</span> 대한민국 국방부 보도자료, <span class="t">육군 판교 국방 AX(피지컬 AI) 거점 개소</span>(강신철 국방부 장관 주관, 정책브리핑 게재), 2026-10-12.</td>
+      <td class="cond">다족형·휴머노이드 로봇 야전 데이터 학습·실증 거점 개소 발표. <b>위험지역 물자 수송, 폭발물 처리, 화생방 정찰, 지뢰 제거</b>를 향후 적용 분야로 제시(정책 방향 자료; 시험평가 결과 미공개). <span class="note">[보도자료·기사 원문 대조]</span></td>
+    </tr>
+
+    <!-- ═══ 3구역 ③ 임무지속·실패복구 ═══ -->
+    <tr class="sec-row" id="sec-5"><td colspan="4">3구역 ③ 임무지속·실패복구 — 첫 등장 출처 <span>[28]–[36]</span></td></tr>
+
+    <tr>
+      <td class="no">[28]</td>
+      <td class="loc">3구역 ③-10</td>
+      <td class="bib"><span class="b b-pre">프리프린트</span> Ségas, R., Opra, B., Ghafari, L., &amp; Stewart, T., <span class="t">From Temperature-Limited to Battery-Limited Legged Locomotion</span>, arXiv:2611.22231v1, Nov. 2026.</td>
+      <td class="cond"><b>프리프린트.</b> Unitree Go2 실내 평지(60×25 m), <b>5 kg 적재·1 m/s</b>(§III-D·Fig. 1). 기준 정책 <b>22°C에서 19분(1.1 km) 열 정지</b>(정지 임계 약 86°C) vs 열관리 정책 <b>26°C에서 174분(10.0 km) 배터리 소진</b>(두 시험의 실내 온도가 다름; 반복 횟수 미기재). <span class="note">[원문 대조]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[29]</td>
+      <td class="loc">3구역 ③-10</td>
+      <td class="bib"><span class="b b-pre">프리프린트</span> Wan, Y., Lin, W., Qian, L., Zou, Y., Wu, W., Liao, S., Zhao, C., &amp; Luo, X., <span class="t">Learning to Balance Motor Thermal Safety and Quadrupedal Locomotion Performance with Residual Policy</span>, arXiv:2605.27046v3, Jul. 2026.</td>
+      <td class="cond"><b>프리프린트.</b> Unitree A1 실물, <b>3 kg 적재</b>·실외 약 <b>650 m</b> 혼합 경로(경사·잔디·자갈·계단, §IV-B·Fig. 7). 기준 정책 약 <b>5분</b> 모터 과열 임계 도달 vs 잔차 열관리 정책 <b>약 13분 경로 완주</b>(완주 시점 종료이며 최대 연속 운용시간 아님; 외기온·명령 속도 미기재). <span class="note">[원문 대조]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[30]</td>
+      <td class="loc">3구역 ③-11</td>
+      <td class="bib"><span class="b b-spec">제조사 제원</span> Boston Dynamics, <span class="t">Spot Technical Specifications</span> (Environmental Guidelines).</td>
+      <td class="cond">작동 온도 범위 <b>−20°C~55°C</b>(구형 문서 −20°C~45°C). 저온 시동 시 내부 부품 보호를 위해 <b>0°C 이상에서 전원 투입</b> 권고, 평균 운용시간 90분(564 Wh). <span class="note">[제조사 문서 확인]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[31]</td>
+      <td class="loc">3구역 ③-11</td>
+      <td class="bib"><span class="b b-gov">공식문서</span> 국회예산정책처, <span class="t">2027년도 예산안 위원회별 분석 [외교통일위원회·국방위원회]</span>, 예산안분석시리즈 IV (2-1절 다족형 로봇 사업), 2026-10, pp. 154–162.</td>
+      <td class="cond">D.AX 다족형 로봇 단순구매 계획 분석(인쇄 160–162쪽). <b>야전운용성을 확보하지 못한 상용 모델 도입 시 내구연한 내에도 실제 임무 미투입 우려</b> 지적 및 제안서평가·야전운용적합성 시험평가 권고. <span class="note">[원문 PDF 확인]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[32]</td>
+      <td class="loc">3구역 ③-12</td>
+      <td class="bib"><span class="b b-spec">제조사 제원</span> Boston Dynamics, <span class="t">Spot Dock Self-Charging Station Specifications</span> (PDF, p. 2) 및 Docking 개발자 문서.</td>
+      <td class="cond">자동 충전 도크 작동 범위 −20~35°C, <b>쉘터 및 주변 조명 필요</b>(표식 시각 인식). 완충 시간 <b>25°C 2시간 / 35°C 3.5시간</b>(일반 제품 페이지의 60분 충전 제원과 별개). <span class="note">[제조사 PDF·문서 확인]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[33]</td>
+      <td class="loc">3구역 ③-12</td>
+      <td class="bib"><span class="b b-news">현장 보도</span> <span class="b b-cmp">UGV 비교 사례</span> <i>Militarnyi</i>, 우크라이나 제3강습여단 UGV 중대장 "Makar" 인터뷰 보도, 2025-12-15.</td>
+      <td class="cond">전선 보급·운용에서 표준화가 가장 어려운 항목으로 <b>배터리 커넥터, 배터리 종류, 엔진 종류</b>를 지목; 창고→부대 배치 4~8개월 vs 전선 요구 2개월 주기 변화 언급. <span class="note">[기사 원문 확인]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[34]</td>
+      <td class="loc">3구역 ③-13</td>
+      <td class="bib"><span class="b b-pre">프리프린트</span> Lee, J., Hwangbo, J., &amp; Hutter, M., <span class="t">Robust Recovery Controller for a Quadrupedal Robot using Deep Reinforcement Learning</span>, arXiv:1901.07517, 2019.</td>
+      <td class="cond"><b>프리프린트.</b> ANYmal 실물 평지·무하중 조건(§III-A·Figs. 6–7). 초기 자세 50개 및 외란 낙상 포함 <b>100회 이상 시험, 97% 초과 성공(3회 실패), 전 실험 5초 이내 기립</b>. 비탈·탑재물·임무 재개는 미시험. <span class="note">[원문 PDF 대조]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[35]</td>
+      <td class="loc">3구역 ③-13</td>
+      <td class="bib"><span class="b b-peer">논문</span> Kang, H. S., Lee, H. Y., Park, J. M., Nam, S. W., Son, Y. W., Yi, B. S., et al., <span class="t">ARS: AI-Driven Recovery Controller for Quadruped Robot Using Single-Network Model</span>, <i>Biomimetics</i>, 9(12):749, Dec. 2024. DOI 10.3390/biomimetics9120749.</td>
+      <td class="cond">국산 12자유도 사족 AiDIN-VIII 단일 신경망 복구 제어기(§3.4–3.5·Figs. 4–7). 실물 완전 전복 및 외란 후 5초 이내 자세 회복 시연(단차 비교는 시뮬레이션; 반복 시행 성공률 미기재). <span class="note">[출판사 본문 대조]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[36]</td>
+      <td class="loc">3구역 ③-13</td>
+      <td class="bib"><span class="b b-pre">프리프린트</span> Xu, T., Cheng, Y., Shen, P., &amp; Zhao, L., <span class="t">AcL: Action Learner for Fault-Tolerant Quadruped Locomotion Control</span>, arXiv:2503.21401, Mar. 2025.</td>
+      <td class="cond"><b>프리프린트.</b> 시뮬레이션 1~2다리 최대 4관절 고장 학습 후, <b>Unitree Go2 실물에서 1~2관절 전원 상실·고장</b> 상태의 안정 보행 및 걸음 전환 검증(험지·하중·장거리 귀환 미시험). <span class="note">[원문 HTML 확인]</span></td>
+    </tr>
+
+    <!-- ═══ 3구역 ④ 자율·유무인협업 ═══ -->
+    <tr class="sec-row" id="sec-6"><td colspan="4">3구역 ④ 자율·유무인협업 — 첫 등장 출처 <span>[37]–[47]</span></td></tr>
+
+    <tr>
+      <td class="no">[37]</td>
+      <td class="loc">3구역 ④-14</td>
+      <td class="bib"><span class="b b-peer">논문</span> Huang, Z., Zhang, Y., Liu, J., Song, R., Tang, C., &amp; Ma, J., <span class="t">TIC-VLA: A Think-in-Control Vision-Language-Action Model for Robot Navigation in Dynamic Environments</span>, <i>Proc. ICML 2026</i>, PMLR 306:48344–48367 (arXiv:2602.02459v2).</td>
+      <td class="cond">Unitree Go2 + <b>Jetson Orin NX(25 W) 온보드</b> 실물 시험(§4.3·Table 3; 4과제 각 5회, zero-shot). 행동 정책 120.27 ms vs <b>VLM 추론 지연 4,831.73 ms(약 4.8초)</b>, 성공률 <b>75%</b>(0.75). 저자도 실물 평가 규모 제한을 명시(§5). <span class="note">[원문·게재 확인]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[38]</td>
+      <td class="loc">3구역 ④-14</td>
+      <td class="bib"><span class="b b-peer">논문</span> 황준태·최정환·김현우·진일성·김동한, <span class="t">VLA 문헌의 작업 성능과 HRI 평가 보고 격차</span>, 로봇학회 논문지(JKROS), 21(4):485–497, 2026-11-30. DOI 10.7746/jkros.2026.21.4.485.</td>
+      <td class="cond">VLA 문헌 <b>97편</b> 체계적 코딩 분석: 작업 성능 86편(88.7%), 모호성 수정 13편, 사람 참여 7편, 안전 사건 5편, <b>운용자 개입 보고 3편(3.1%)</b>, <b>반복·장기 평가 0편</b>, 표준 HRI 도구 0편. <span class="note">[원문 확인]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[39]</td>
+      <td class="loc">3구역 ④-15</td>
+      <td class="bib"><span class="b b-peer">논문</span> Miki, T., Schmid, L., Patel, K., Tuna, T., et al., <span class="t">Bridging vision-language reasoning and learned control for legged navigation in the wild</span> (ROAM), <i>Science Robotics</i>, 11(120):eaee1549, 2026-11-18 (arXiv:2611.25215). DOI 10.1126/scirobotics.aee1549.</td>
+      <td class="cond">ANYmal D 알프스 Zermatt 등산로 <b>10.1 km</b>(고도차 1,220 m, N=1, 주간, RTK-GNSS·전역 경로 사용): 시간 기준 자율률 <b>96.7%</b>, 주요 개입 2회(공사 구역). 보행·국소 제어는 Orin 온보드이나 <b>고수준 VLM(GPT-4V)은 클라우드 API 의존</b>(§3·§4.2). <span class="note">[저자판 원문 확인]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[40]</td>
+      <td class="loc">3구역 ④-16</td>
+      <td class="bib"><span class="b b-peer">논문</span> Zhang, R., van der Linden, J., Dodou, D., Seyffert, H., Eisma, Y. B., &amp; de Winter, J. C. F., <span class="t">Walk Along: An Experiment on Controlling the Mobile Robot 'Spot' with Voice and Gestures</span>, <i>ACM Trans. Human-Robot Interaction</i>, 14(4), Art. 64, pp. 1–43, 2025. DOI 10.1145/3729540.</td>
+      <td class="cond">실내 실험실 바닥 경로(14개 지점), Spot + HoloLens 2 자동 인식, <b>참가자 218명</b>(2×2 피험자 내 설계, 저속 Crawl, 3종 명령). 명령 간격 중앙값 평균 <b>음성 5.50초 / 손동작 5.96초</b>(중단 15건 중 연결 끊김 3건·앱 충돌 3건). 야외 소음·장갑 미시험. <span class="note">[서지·조사 본문 확인]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[41]</td>
+      <td class="loc">3구역 ④-16</td>
+      <td class="bib"><span class="b b-peer">논문</span> <span class="b b-cmp">차륜 비교 사례</span> Barber, D. J., Howard, T. M., &amp; Walter, M. R., <span class="t">A Multimodal Interface for Real-Time Soldier-Robot Teaming</span>, <i>Proc. SPIE</i> 9837, 2016. DOI 10.1117/12.2224401.</td>
+      <td class="cond">차륜 Clearpath Husky(미 육군 RCTA 구조) + IMU·굽힘센서 장갑(손동작 9종 중 육군 수신호 2종) + 오프라인 음성인식. <b>명령 종료→수신 중앙값 569.34 ms</b>(범위 291.62–1,682.01 ms, §5); 구성요소 처리시간 측정만 수행, 야외 임무·소음 미시험. <span class="note">[본문 확인]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[42]</td>
+      <td class="loc">3구역 ④-16</td>
+      <td class="bib"><span class="b b-news">보도 자료</span> 아시아경제 · 뉴시스, 산업통상자원부 「자연어 명령 기반 이종·다중 로봇 통합 관제 시스템」 과제 수주 보도, 2026-05-26.</td>
+      <td class="cond">기존 1:1 정형 원격 입력의 운용 부담을 줄이기 위한 국내 자연어 기반 이종·다중 로봇 통합관제 연구개발 과제 추진 현황(개발 착수 단계; 현장 평가 수치 미공개). <span class="note">[기사 원문 확인]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[43]</td>
+      <td class="loc">3구역 ④-17</td>
+      <td class="bib"><span class="b b-gov">공식문서</span> <span class="b b-cmp">UGV 포함</span> UK Ministry of Defence &amp; Dstl, <span class="t">Successful trial paves the way for improved reconnaissance on Army operations</span>, GOV.UK, 2025-06-13.</td>
+      <td class="cond">영국 솔즈베리 평원 시험: 유인 지휘차량 운용자 <b>1명이 드론 1대·UGV 2대</b> 동시 통제 및 ATR 위협 탐지 연동. 사족 포함 여부·탐지율·개입 횟수·거리 조건 비공개. <span class="note">[공식 발표 원문 확인]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[44]</td>
+      <td class="loc">3구역 ④-17</td>
+      <td class="bib"><span class="b b-news">현장 보도</span> <span class="b b-cmp">차륜 UGV 비교 사례</span> <i>Ukrainska Pravda</i>, 우크라이나 제1독립의무대대 Maul 후송 UGV 자체 통계 보도, 2026-09-27.</td>
+      <td class="cond">ATV 기반 장갑 캡슐형 후송 UGV 수백 회 임무 자체 집계: <b>성공률 51.9%</b>(부상자 인계 기준), 1회 최대 110 km, <b>부상자 탑승 중 파괴 4.6%</b>, <b>임무당 지원 인원 10명 이상</b>. <span class="note">[기사 원문 대조]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[45]</td>
+      <td class="loc">3구역 ④-17</td>
+      <td class="bib"><span class="b b-peer">논문</span> Robinson, N., Williams, J., Howard, D., Tidd, B., Talbot, F., Wood, B., Pitt, A., Kottege, N., &amp; Kulić, D., <span class="t">Human-Robot Team Performance Compared to Full Robot Autonomy in 16 Real-World Search and Rescue Missions: Adaptation of the DARPA Subterranean Challenge</span>, <i>ACM THRI</i> (arXiv:2212.05626, Dec. 2022).</td>
+      <td class="cond">이종 로봇 팀 지하 수색 모사 코스 12회 분석(§4·§5.3.1, 전체 득점 기회 <b>96건</b>): 감독 개입 팀 <b>90개</b> vs 완전자율 팀 <b>81개</b> 발견. 두 조건 모두 최종 표적 보고는 사람이 확인. <span class="note">[원문 대조]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[46]</td>
+      <td class="loc">3구역 ④-18</td>
+      <td class="bib"><span class="b b-spec">제조사 문서</span> Boston Dynamics, <span class="t">Spot SDK 5.2 Documentation: AutoReturn Service &amp; Keepalive Service</span>.</td>
+      <td class="cond">통신 두절 시 기본 동작은 착석 후 전원 차단; AutoReturn은 선택 기능(E-stop 우선). 공식 문서에 <b>경로 차단 시 회피 시도 중 갇히거나 더 위험한 위치로 이동할 수 있으며</b> 배터리 하한까지 시도 후 정지함을 명시. <span class="note">[제조사 문서 확인]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[47]</td>
+      <td class="loc">3구역 ④-18</td>
+      <td class="bib"><span class="b b-news">현장 보도</span> <span class="b b-cmp">UGV 비교 사례</span> 한국경제, 국내 방산 체계업체 AX추진센터장 인터뷰(다목적 무인차량 통신 교란 대응), 2026-06-12.</td>
+      <td class="cond">국내 다목적 무인차량(UGV 비교 사례)에 통신 교란·두절 시 <b>임무 지속·복귀·대기 3모드</b> 적용 언급(사족로봇 실증 수치 및 교란 조건 미공개). <span class="note">[기사 원문 대조]</span></td>
+    </tr>
+
+    <!-- ═══ 3구역 ⑤ 적대위협·보안 ═══ -->
+    <tr class="sec-row" id="sec-7"><td colspan="4">3구역 ⑤ 적대위협·보안 — 첫 등장 출처 <span>[48]–[58]</span></td></tr>
+
+    <tr>
+      <td class="no">[48]</td>
+      <td class="loc">3구역 ⑤-19<br>4구역 ①</td>
+      <td class="bib"><span class="b b-gov">공식·보도</span> <span class="b b-cmp">UGV 비교 사례</span> U.S. Army 공식 녹취(army.mil) · <i>Breaking Defense</i>, 미 제101공수사단 제3기동여단전투단(3MBCT) JRTC 순환훈련(2026-04) 보도, 2026-06.</td>
+      <td class="cond">포트 폴크 JRTC 참호 돌파 훈련(차륜형 UGV 비교 사례). 지뢰 개척에 기여했으나, <b>대항군 UGV의 운용 전파가 여단 전자전 장비에 탐지돼 로봇 전개 위치가 발각됨</b>. <span class="note">[원문 대조]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[49]</td>
+      <td class="loc">3구역 ⑤-19</td>
+      <td class="bib"><span class="b b-peer">논문</span> Cao, Z., Nie, B.-Q., Zhang, Y., &amp; Gao, Y., <span class="t">Minimizing Acoustic Noise: Enhancing Quiet Locomotion for Quadruped Robots in Indoor Applications</span> (MUTE), <i>Proc. IEEE/RSJ IROS 2025</i>.</td>
+      <td class="cond">발 접지 속도 저감 제어로 <b>실내 단단한 바닥</b> 보행 소음을 기준 대비 <b>평균 약 8 dBA 저감</b>(근거리 평균 소음 68.25 dBA 수준). 야외 자갈·낙엽·피탐 거리 미측정. <span class="note">[서지·초록 확인]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[50]</td>
+      <td class="loc">3구역 ⑤-19</td>
+      <td class="bib"><span class="b b-pre">프리프린트</span> Park, S., Shin, Y.-S., &amp; Kim, S. (경희대·경북대), <span class="t">TACET: Context-Appropriate Acoustic-Social Navigation for Quadrupeds</span>, arXiv:2610.03828, Oct. 2026.</td>
+      <td class="cond"><b>프리프린트.</b> Unitree Go2 실물 실내 사회적 주행 환경(정지 냉각팬 약 60 dBA, 일반 보행 69–75 dBA). 상황 인지 저소음 보행으로 동일 속도(0.8 m/s, Table I) 대비 <b>최대 9.3 dBA 저감</b>. 야외 전술 음향 미측정. <span class="note">[원문 확인]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[51]</td>
+      <td class="loc">3구역 ⑤-19</td>
+      <td class="bib"><span class="b b-news">현장 보도 묶음</span> 우크라이나 사족로봇 정찰 투입 및 전선 평가(출처별 분리):
+        <div class="subitem"><b>51a.</b> <i>The Telegraph</i>, 우크라이나 제28기계화여단 사족로봇 정찰 투입 보도, 2024-08-17.</div>
+        <div class="subitem"><b>51b.</b> Hambling, D., <i>Forbes</i> (CSIS Kateryna Bondar 평가 인용), 2025-04-18 (<i>Euromaidan Press</i> 2025-04-18 재인용).</div>
+      </td>
+      <td class="cond">
+        <b>51a:</b> 제28기계화여단이 드론 진입이 어려운 참호·수풀 정찰에 사족로봇 투입.<br>
+        <b>51b:</b> CSIS 분석가 인용 — 경작지·진흙 고착 및 <b>은폐 곤란("can't hide")</b> 지적. <span class="note">[원 사이트 접근 제한으로 2차 보도·재인용 확인]</span>
+      </td>
+    </tr>
+    <tr>
+      <td class="no">[52]</td>
+      <td class="loc">3구역 ⑤-20</td>
+      <td class="bib"><span class="b b-news">현장 보도</span> <span class="b b-cmp">UGV 비교 사례</span> Altman, H., "Unmanned Ground Vehicles Controlled Via Fiber Optic Cables Being Tested By Ukraine" (Brave1 진술 인용), <i>The War Zone</i>, 2025-04-04.</td>
+      <td class="cond">차륜·궤도 UGV <b>7종</b> 광섬유 유선 조종 시험(재밍 우회 목적). <b>돌·초목 걸림, 왕복 경로 케이블 얽힘</b> 문제로 "초기 단계·대량 배치 미준비" 평가(거리·케이블 길이 비공개; 사족로봇 미시험). <span class="note">[기사 본문 확인]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[53]</td>
+      <td class="loc">3구역 ⑤-20</td>
+      <td class="bib"><span class="b b-news">현장 보도</span> 아주경제(김수지 기자), 2026 국방방산포럼 국내 방산 체계업체 사업단장 발언 보도, 2026-11-20.</td>
+      <td class="cond">전파 교란·단절 대응을 위해 <b>통신 이중화와 하이브리드 통신(망 자동 전환)</b> 기술 개발 중임을 발언(개발 방향 언급; 정량 시험 성적 비공개). <span class="note">[기사 원문 대조]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[54]</td>
+      <td class="loc">3구역 ⑤-20</td>
+      <td class="bib"><span class="b b-peer">논문</span> <span class="b b-cmp">차량 비교 연구</span> Clements, Z., Yoder, J. E., &amp; Humphreys, T. E., <span class="t">Carrier-phase and IMU based GNSS Spoofing Detection for Ground Vehicles</span>, <i>Proc. ION ITM 2022</i>, pp. 83–95 (arXiv:2203.00140).</td>
+      <td class="cond">지상 차량 도심 실주행 데이터(미국 Austin)에 <b>합성 최악조건 GNSS 기만 주입</b>(실제 송신기 미사용). 반송파 위상–IMU 잔차로 2초 이내 검출; 사족 보행 진동 잡음·동시 재밍 미검증. <span class="note">[원문 대조]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[55]</td>
+      <td class="loc">3구역 ⑤-21</td>
+      <td class="bib"><span class="b b-peer">논문</span> <span class="b b-cmp">UGV 비교 사례</span> Bhupathiraju, V., et al., <span class="t">Illusion of Depth: Revealing Hidden Stereo Vision Vulnerabilities in Depth Estimation</span>, <i>Proc. ACM CCS 2026</i> (arXiv:2609.16336, Sep. 2026).</td>
+      <td class="cond">단순 반복 무늬(2×1.5 m)로 스테레오 깊이(ZED2·RealSense D435)를 <b>최대 20 m 멀게 / 12 m 가깝게</b> 조작. AgileX Hunter 2.0 UGV(10 km/h, 실외)에서 가짜 장애물 주간 1.8–2.1초·야간 3.2–4.6초 지속 관측(Table 2; 0.5초 이상 지속 시 Autoware 비상 제동 조건 충족 추론, <b>실제 충돌·정지는 미시연</b>). <span class="note">[저자판 원문 대조]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[56]</td>
+      <td class="loc">3구역 ⑤-22</td>
+      <td class="bib"><span class="b b-peer">논문</span> Mejía, I., Cervera, E., &amp; Marín, R., <span class="t">Cybersecurity: Protecting a Teleoperated ROS 2 Quadruped Robot</span>, <i>Jornadas de Automática</i>, 47, 2026. DOI 10.17979/ja-cea.2026.47.13793.</td>
+      <td class="cond">Unitree Go2 Pro + Jetson Orin Nano 약 15분 원격조종 시험(§6–7·Table 3). 네트워크 분리·SROS2·CycloneDDS 접근 통제로 비인가 명령 차단 확인; 게이트웨이 평균 CPU 사용률 <b>31.30% → 40.11%</b>(+8.81%p). <span class="note">[출판사 PDF 대조]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[57]</td>
+      <td class="loc">3구역 ⑤-22</td>
+      <td class="bib"><span class="b b-spec">제조사 백서</span> Boston Dynamics, <span class="t">Boston Dynamics Spot and Site Hub Security</span> (White Paper, Spot 4.0 / Orbit 4.0, 23 pp.), Mar. 2024.</td>
+      <td class="cond">AES-XTS(256비트+) 저장장치 암호화·TPM 키 봉인·Secure Boot 적용(pp. 8–9). 단 위협 모델은 단시간 물리 접근 전제이며 <b>장기간 물리 점유 시 새 공격 경로 발생 가능</b> 명시(p. 4; 원격 삭제 미기재). <span class="note">[백서 PDF 대조]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[58]</td>
+      <td class="loc">3구역 ⑤-22</td>
+      <td class="bib"><span class="b b-news">현장 보도</span> AFP (<i>Kyiv Post</i> 게재), 우크라이나 지원 영국 Brit Alliance BAD One 사족로봇 시연 보도, 2024-08-09.</td>
+      <td class="cond">배터리 약 2시간, 탄약·의약품 최대 7 kg, 열영상 정찰 시연. <b>포획 시 탑재 데이터를 삭제하는 비상 스위치</b> 탑재 언급(배치 대수·삭제 검증 시험 비공개). <span class="note">[보도 원문 확인]</span></td>
+    </tr>
+
+    <!-- ═══ 4구역 Key Challenges ═══ -->
+    <tr class="sec-row" id="sec-8"><td colspan="4">4구역 Key Challenges — 실패 이후 수습 · 소부대 작전 시나리오 첫 등장 출처 <span>[59]–[61]</span></td></tr>
+
+    <tr>
+      <td class="no">[59]</td>
+      <td class="loc">4구역 ②</td>
+      <td class="bib"><span class="b b-gov">공식 지침</span> U.S. Department of Defense, OUSD(R&amp;E) &amp; OUSD(A&amp;S), <span class="t">Unmanned System Safety Engineering Precepts Guide for DoD Acquisition</span>, Aug. 2021.</td>
+      <td class="cond">§2 안전 설계 원칙: 안전·허용위험 상태 및 승인된 통제(PSP-8, p.37), 인간 제어 가능성(OSP-9), 임무 중단(OSP-10, p.48), 제어권 이양(OSP-12, p.50), 손상 장비 안전 회수(DSP-12, p.68). <span class="note">[원문 PDF 확인]</span></td>
+    </tr>
+    <tr class="odd">
+      <td class="no">[60]</td>
+      <td class="loc">4구역 ②</td>
+      <td class="bib"><span class="b b-gov">기술보고서</span> NATO Research and Technology Organisation, <span class="t">Bridging the Gap in Military Robotics</span>, RTO-TR-IST-052, AC/323(IST-052)TP/192, Nov. 2008 (2004년 IST-032 워크숍 기반).</td>
+      <td class="cond">§3.1(p. 3-2) 통신 상실 시 <b>점진적 기능 저하(graceful loss of function)</b> 및 <b>민감정보 보호</b> 사용자 요구 명시. 강제 표준(STANAG) 아닌 기술보고서이며, 4구역 ② 다계층 실패 대응 근거로만 인용. <span class="note">[원문 보관본 확인]</span></td>
+    </tr>
+    <tr>
+      <td class="no">[61]</td>
+      <td class="loc">4구역 ③<br>(본문·도식)</td>
+      <td class="bib"><span class="b b-gov">공식 교범</span> Headquarters, Department of the Army (HQDA), <span class="t">ATP 3-21.8: Infantry Rifle Platoon and Squad</span>, Jan. 2024 (Change 1 / INCL C1, Jun. 2025), Ch. 4, Fig. 4-6: <i>Initial engagement, example (squad assault)</i>, p. 4-27.</td>
+      <td class="cond">미 육군 보병 분대의 최초 교전 절차 도판(전술적 이동 → 접촉·적 위치 식별 → 분대 자체 제압 가능 여부에 따른 돌격/재편성 vs 사격지원진지 점령 분기). 본 포스터에서는 핵심 흐름을 단순화해 A~D 로봇 평가 국면으로 재구성. <span class="note">[원 도판·서지 대조]</span></td>
+    </tr>
+
+  </tbody>
+    </table>
+  </div>
+
+  <div id="supp"><section class="supp">
+  <h2>부록 · 보조 참고문헌 (포스터 본문 미번호 · 쟁점 04 대비 및 4구역 ② 교차 도메인 선행 근거)</h2>
+  <p class="desc">포스터 지면에는 번호를 부여하지 않았으나, 3구역 쟁점 04(실험실 걸림 탈출 연구 대비)와 4구역 과제 ②(다계층 실패 수습 개념의 타 도메인·최신 로보틱스 선행 근거)의 학술적 맥락을 확인하기 위한 보조 목록입니다.</p>
+  <ul>
+    <li><b>[S1] 실험실 관절 감각 얽힘 탈출 (3구역 ①-04 대비):</b> Yim, J. K., Ren, J., Ologan, D., Garcia Gonzalez, S., &amp; Johnson, A. M., <i>Proprioception and reaction for walking among entanglements</i>, IEEE/RSJ IROS 2023 (arXiv:2304.02129) — 고유감각으로 다리 얽힘을 감지해 유각기에 회피 반응, 실험실 16회 중 14회 통과. <span class="note">[초록 확인]</span></li>
+    <li><b>[S2] 항공우주 고장 관리 (4구역 ②):</b> NASA, <i>Fault Management Handbook</i>, NASA-HDBK-1002, Draft 2, Apr. 2012 (§6.4.3.4.3–5, 지상 이동로봇 포함, 안전 모드·지상 운용자 대기 개념; 승인 전 초안). <span class="note">[원문 확인]</span></li>
+    <li><b>[S3] 자율주행 최소위험기동 (4구역 ②):</b> ISO 23793-1:2024, <i>Intelligent transport systems — Minimal risk manoeuvre (MRM) for automated driving — Part 1</i> (최소위험상태와 도달 기동 분리). <span class="note">[공개 범위·서지 확인]</span></li>
+    <li><b>[S4] 야전 UGV 고장·HRI 분류 (4구역 ②):</b> Carlson, J., &amp; Murphy, R. R., <i>How UGVs Physically Fail in the Field</i>, IEEE Trans. Robotics, 21(3):423–437, 2005 <span class="note">[초록·교차 확인]</span>; Honig, S. S., &amp; Oron-Gilad, T., <i>Understanding and Resolving Failures in Human-Robot Interaction</i>, Frontiers in Psychology, 9:861, 2018 <span class="note">[원문 확인]</span>.</li>
+    <li><b>[S5] Embodied AI 실패 대응·지원 요청·피해 완화 (4구역 ②):</b> Ren, A. Z., et al., <i>Robots That Ask For Help</i> (KnowNo), CoRL 2023, PMLR 229:661–682 <span class="note">[초록·방법 확인]</span>; Ganai, M., et al., <i>Real-Time Out-of-Distribution Failure Prevention via Multi-Modal Reasoning</i> (FORTRESS), CoRL 2025, PMLR 305:283–308 <span class="note">[원문 확인]</span>; Nguyen, D. M., et al., <i>Failing Gracefully: Mitigating Impact of Inevitable Robot Failures</i>, arXiv:2608.05313, 2026 <span class="note">[원문 확인]</span>.</li>
+  </ul>
+</section></div>
+</div>
+
+<script>
+const input = document.getElementById("q");
+const cnt = document.getElementById("cnt");
+const rows = Array.from(document.querySelectorAll("table.refs tbody tr:not(.sec-row)"));
+const secs = Array.from(document.querySelectorAll("table.refs tbody tr.sec-row"));
+input.addEventListener("input", () => {
+  const v = input.value.trim().toLowerCase();
+  let shown = 0;
+  rows.forEach(r => {
+    const ok = !v || r.textContent.toLowerCase().includes(v);
+    r.classList.toggle("hidden", !ok);
+    if (ok) shown++;
+  });
+  secs.forEach(s => s.classList.toggle("hidden", !!v));
+  cnt.textContent = shown + "건";
+});
+</script>
+</body>
+</html>

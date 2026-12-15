@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이건명 | 서울대학교 인공지능전공</title>
+<style>
+:root{
+  --navy:#1F4E79; --deep:#0F2A44; --ink:#1E2D3D; --sub:#526375;
+  --bg:#F6F9FC; --card:#FFFFFF; --rule:#D5E0EC; --tint:#EAF2FA;
+}
+*{ box-sizing:border-box; }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  line-height:1.65; word-break:keep-all;
+}
+.wrap{ max-width:760px; margin:0 auto; padding:32px 20px 56px; }
+header{
+  background:linear-gradient(135deg,#0F2A44 0%,#1F4E79 65%,#376FA1 100%);
+  color:#fff; border-radius:14px; padding:28px 26px; margin-bottom:20px;
+  box-shadow:0 6px 20px rgba(15,42,68,0.12);
+}
+header .role{ font-size:0.88rem; color:#CBE0F5; font-weight:600; margin-bottom:6px; }
+header h1{ margin:0; font-size:1.75rem; font-weight:800; letter-spacing:-0.02em; }
+header .aff{ margin-top:6px; font-size:0.98rem; color:#E7F1FA; }
+header .links{ margin-top:16px; display:flex; flex-wrap:wrap; gap:8px; }
+header .links a{
+  display:inline-block; padding:6px 13px; border-radius:8px;
+  background:rgba(255,255,255,0.16); color:#fff; text-decoration:none;
+  font-size:0.86rem; font-weight:600; border:1px solid rgba(255,255,255,0.28);
+}
+header .links a:hover{ background:rgba(255,255,255,0.26); }
+
+section{
+  background:var(--card); border:1px solid var(--rule); border-radius:12px;
+  padding:20px 22px; margin-bottom:16px;
+}
+section h2{
+  margin:0 0 12px; font-size:1.08rem; font-weight:800; color:var(--navy);
+  padding-bottom:7px; border-bottom:1.5px solid var(--tint);
+}
+ul{ margin:0; padding-left:18px; }
+li{ margin-bottom:6px; font-size:0.95rem; }
+.poster-card{
+  background:var(--tint); border-left:4px solid var(--navy);
+  border-radius:8px; padding:14px 16px;
+}
+.poster-card .meta{ font-size:0.82rem; font-weight:700; color:var(--navy); margin-bottom:4px; }
+.poster-card .title{ font-size:1rem; font-weight:800; color:var(--deep); margin-bottom:4px; }
+.poster-card .en{ font-size:0.86rem; color:var(--sub); margin-bottom:10px; }
+.btns{ display:flex; flex-wrap:wrap; gap:8px; }
+.btn{
+  display:inline-block; padding:8px 14px; border-radius:8px; text-decoration:none;
+  font-size:0.88rem; font-weight:700;
+}
+.btn-primary{ background:var(--navy); color:#fff; }
+.btn-outline{ background:#fff; color:var(--navy); border:1px solid var(--navy); }
+.note{ font-size:0.84rem; color:var(--sub); margin-top:8px; }
+footer{ text-align:center; font-size:0.8rem; color:var(--sub); margin-top:24px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="role">Seoul National University · Graduate Researcher</div>
+    <h1>이건명</h1>
+    <div class="aff">서울대학교 인공지능전공 (협동과정 인공지능전공)</div>
+    <div class="links">
+      <a href="./mrs2026-p1-03/">P1-03 참고문헌·시험조건 별지</a>
+      <a href="https://github.com/LGMpr" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>발표 자료 · Featured</h2>
+    <div class="poster-card">
+      <div class="meta">2026 제6회 국방로봇학회 학술대회 · 포스터 P1-03</div>
+      <div class="title">제원표가 말하지 않는 것: 지상로봇의 군사 임무 적용을 위한 핵심 과제</div>
+      <div class="en">Beyond the Spec Sheet: Key Challenges in Deploying Ground Robots for Military Missions</div>
+      <div class="btns">
+        <a class="btn btn-primary" href="./mrs2026-p1-03/">참고문헌·시험조건 웹 별지 보기</a>
+        <a class="btn btn-outline" href="./mrs2026-p1-03/P1-03_references_5p.pdf" target="_blank">별지 PDF (5쪽)</a>
+        <a class="btn btn-outline" href="./mrs2026-p1-03/P1-03_references_4p.pdf" target="_blank">별지 PDF (4쪽 압축)</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>연구 관심사 · Research Interests</h2>
+    <ul>
+      <li><b>지상로봇의 군사 임무 적용:</b> 군 지상작전 운용 경험과 로보틱스 실증을 연결하는 요구 정의·시험평가 체계</li>
+      <li><b>비정형 야지 자율항법:</b> Unitree Go2 실로봇 기반 소부대 작전 시나리오 Vision-Language Navigation (VLN)</li>
+      <li><b>실패 진단 및 수습:</b> 시각 열화·적대 조건에서의 다계층 실패 대응 및 안전 종료</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>연락처 · Contact</h2>
+    <ul>
+      <li><b>소속:</b> 서울대학교 인공지능전공</li>
+      <li><b>GitHub:</b> <a href="https://github.com/LGMpr" target="_blank" rel="noopener">github.com/LGMpr</a></li>
+      <!-- TODO: 공개할 이메일·Google Scholar·LinkedIn 등을 아래에 추가하세요 -->
+      <li><b>이메일:</b> <i>(업데이트 예정)</i></li>
+    </ul>
+    <p class="note">※ 본 페이지는 학술대회 포스터 연계용 초안 페이지이며, 상세 이력·논문 목록은 추후 업데이트됩니다.</p>
+  </section>
+
+  <footer>© 2026 이건명 (LGMpr)</footer>
+</div>
+</body>
+</html>
