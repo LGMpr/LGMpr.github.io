@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P1-03 포스터 보기 · 다운로드 | 제6회 국방로봇학회</title>
+<style>
+:root{
+  --navy:#1F4E79; --deep:#0F2A44; --ink:#1A2B3C; --sub:#4D5F72;
+  --bg:#F6F9FC; --card:#FFFFFF; --rule:#C4D4E4; --tint:#EEF4FA;
+}
+*{ box-sizing:border-box; }
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+  line-height:1.58; word-break:keep-all;
+}
+.wrap{ max-width:960px; margin:0 auto; padding:20px 14px 48px; }
+header{
+  background:linear-gradient(135deg,#0F2A44 0%,#1F4E79 68%,#346A9B 100%);
+  color:#fff; border-radius:12px; padding:20px 22px; margin-bottom:16px;
+}
+header .kicker{ font-size:0.82rem; font-weight:700; color:#C4DDF3; margin-bottom:4px; }
+header h1{ margin:0; font-size:1.32rem; font-weight:800; line-height:1.32; }
+header .en{ margin-top:4px; font-size:0.86rem; color:#DDEBF7; }
+header .au{ margin-top:8px; font-size:0.86rem; color:#F2F7FC; font-weight:600; }
+header .af{ font-size:0.78rem; color:#CBE0F2; margin-top:2px; }
+.actions{ margin-top:14px; display:flex; flex-wrap:wrap; gap:8px; }
+.actions a{
+  display:inline-block; padding:8px 14px; border-radius:8px; text-decoration:none;
+  font-size:0.85rem; font-weight:700;
+}
+.a-main{ background:#fff; color:var(--navy); }
+.a-sub{ background:rgba(255,255,255,0.16); color:#fff; border:1px solid rgba(255,255,255,0.35); }
+.viewer{
+  background:var(--card); border:1px solid var(--rule); border-radius:12px;
+  padding:14px; text-align:center;
+}
+.viewer .hint{
+  font-size:0.82rem; color:var(--sub); margin:0 0 10px;
+}
+.viewer a.img-link{ display:block; }
+.viewer img{
+  width:100%; height:auto; display:block;
+  border:1px solid var(--rule); border-radius:6px;
+  box-shadow:0 4px 16px rgba(15,42,68,0.08);
+}
+footer{ text-align:center; font-size:0.8rem; color:var(--sub); margin-top:20px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">2026 제6회 국방로봇학회 학술대회 · 포스터 P1-03 (발표 연계 자료)</div>
+    <h1>제원표가 말하지 않는 것: 지상로봇의 군사 임무 적용을 위한 핵심 과제</h1>
+    <div class="en">Beyond the Spec Sheet: Key Challenges in Deploying Ground Robots for Military Missions</div>
+    <div class="au">이건명¹, 이강훈¹, 백승원², 김현준², 조창현³, 김성돈¹, 장병탁¹#</div>
+    <div class="af">1) 서울대학교 인공지능전공, 2) 육군사관학교 기계·시스템공학과, 3) 국방대학교 AI·로봇학과</div>
+    <div class="actions">
+      <a class="a-main" href="./P1-03_poster_A0.pdf" target="_blank">A0 포스터 PDF 다운로드</a>
+      <a class="a-sub" href="../">참고문헌·시험조건 별지 보기</a>
+      <a class="a-sub" href="../../">발표자 소개 →</a>
+    </div>
+  </header>
+
+  <main class="viewer">
+    <p class="hint">이미지를 탭(클릭)하면 원본 해상도(PNG)로 확대해 볼 수 있습니다. 선명한 확대 열람은 상단 <b>A0 포스터 PDF 다운로드</b>를 권장합니다.</p>
+    <a class="img-link" href="./P1-03_poster_preview.png" target="_blank">
+      <img src="./P1-03_poster_preview.png" alt="제6회 국방로봇학회 P1-03 포스터 전체 이미지">
+    </a>
+  </main>
+
+  <footer>© 2026 이건명 (LGMpr) · 제6회 국방로봇학회 학술대회 P1-03</footer>
+</div>
+</body>
+</html>
