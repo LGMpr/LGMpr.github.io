@@ -3,110 +3,215 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>이건명 | 서울대학교 인공지능전공</title>
+<title>이건명 (Geonmyeong Lee) — Seoul National University</title>
 <style>
-:root{
-  --navy:#1F4E79; --deep:#0F2A44; --ink:#1E2D3D; --sub:#526375;
-  --bg:#F6F9FC; --card:#FFFFFF; --rule:#D5E0EC; --tint:#EAF2FA;
-}
 *{ box-sizing:border-box; }
 body{
-  margin:0; background:var(--bg); color:var(--ink);
-  font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
-  line-height:1.65; word-break:keep-all;
+  margin:0;
+  background:#ffffff;
+  color:#222222;
+  font-family:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:15px;
+  line-height:1.72;
+  word-break:keep-all;
+  -webkit-font-smoothing:antialiased;
 }
-.wrap{ max-width:760px; margin:0 auto; padding:32px 20px 56px; }
+.container{
+  max-width:700px;
+  margin:0 auto;
+  padding:56px 24px 72px;
+}
+a{
+  color:#1a4d80;
+  text-decoration:none;
+}
+a:hover{
+  text-decoration:underline;
+}
+
 header{
-  background:linear-gradient(135deg,#0F2A44 0%,#1F4E79 65%,#376FA1 100%);
-  color:#fff; border-radius:14px; padding:28px 26px; margin-bottom:20px;
-  box-shadow:0 6px 20px rgba(15,42,68,0.12);
+  padding-bottom:24px;
+  border-bottom:1px solid #e5e7eb;
+  margin-bottom:32px;
 }
-header .role{ font-size:0.88rem; color:#CBE0F5; font-weight:600; margin-bottom:6px; }
-header h1{ margin:0; font-size:1.75rem; font-weight:800; letter-spacing:-0.02em; }
-header .aff{ margin-top:6px; font-size:0.98rem; color:#E7F1FA; }
-header .links{ margin-top:16px; display:flex; flex-wrap:wrap; gap:8px; }
-header .links a{
-  display:inline-block; padding:6px 13px; border-radius:8px;
-  background:rgba(255,255,255,0.16); color:#fff; text-decoration:none;
-  font-size:0.86rem; font-weight:600; border:1px solid rgba(255,255,255,0.28);
+header h1{
+  margin:0;
+  font-size:26px;
+  font-weight:700;
+  letter-spacing:-0.02em;
+  color:#111111;
 }
-header .links a:hover{ background:rgba(255,255,255,0.26); }
+header h1 span{
+  font-size:16px;
+  font-weight:400;
+  color:#666666;
+  margin-left:8px;
+}
+header .aff{
+  margin:6px 0 0;
+  font-size:15px;
+  color:#444444;
+}
+header .contact-inline{
+  margin:12px 0 0;
+  font-size:14px;
+  color:#555555;
+}
+header .contact-inline span.sep{
+  margin:0 8px;
+  color:#cccccc;
+}
 
 section{
-  background:var(--card); border:1px solid var(--rule); border-radius:12px;
-  padding:20px 22px; margin-bottom:16px;
+  margin-bottom:34px;
 }
 section h2{
-  margin:0 0 12px; font-size:1.08rem; font-weight:800; color:var(--navy);
-  padding-bottom:7px; border-bottom:1.5px solid var(--tint);
+  margin:0 0 14px;
+  font-size:16px;
+  font-weight:700;
+  color:#111111;
+  padding-bottom:6px;
+  border-bottom:1px solid #eeeeee;
 }
-ul{ margin:0; padding-left:18px; }
-li{ margin-bottom:6px; font-size:0.95rem; }
-.poster-card{
-  background:var(--tint); border-left:4px solid var(--navy);
-  border-radius:8px; padding:14px 16px;
+p{
+  margin:0 0 10px;
 }
-.poster-card .meta{ font-size:0.82rem; font-weight:700; color:var(--navy); margin-bottom:4px; }
-.poster-card .title{ font-size:1rem; font-weight:800; color:var(--deep); margin-bottom:4px; }
-.poster-card .en{ font-size:0.86rem; color:var(--sub); margin-bottom:10px; }
-.btns{ display:flex; flex-wrap:wrap; gap:8px; }
-.btn{
-  display:inline-block; padding:8px 14px; border-radius:8px; text-decoration:none;
-  font-size:0.88rem; font-weight:700;
+ul{
+  margin:0;
+  padding-left:20px;
 }
-.btn-primary{ background:var(--navy); color:#fff; }
-.btn-outline{ background:#fff; color:var(--navy); border:1px solid var(--navy); }
-.note{ font-size:0.84rem; color:var(--sub); margin-top:8px; }
-footer{ text-align:center; font-size:0.8rem; color:var(--sub); margin-top:24px; }
+li{
+  margin-bottom:6px;
+}
+
+.pub-item{
+  margin-bottom:14px;
+}
+.pub-title{
+  font-weight:600;
+  color:#111111;
+}
+.pub-en{
+  font-size:13.5px;
+  color:#555555;
+  margin-top:2px;
+}
+.pub-authors{
+  font-size:14px;
+  color:#444444;
+  margin-top:4px;
+}
+.pub-authors u{
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.pub-venue{
+  font-size:14px;
+  color:#555555;
+  font-style:italic;
+  margin-top:2px;
+}
+.pub-links{
+  margin-top:7px;
+  font-size:13.5px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.pub-links a{
+  font-weight:500;
+}
+
+.info-list{
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+.info-list li{
+  margin-bottom:5px;
+  font-size:14.5px;
+}
+.info-list .k{
+  display:inline-block;
+  width:72px;
+  color:#666666;
+}
+
+footer{
+  margin-top:48px;
+  padding-top:16px;
+  border-top:1px solid #eeeeee;
+  font-size:12.5px;
+  color:#888888;
+}
+
+@media (max-width:520px){
+  .container{ padding:36px 18px 56px; }
+  header h1 span{ display:block; margin-left:0; margin-top:2px; }
+}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="container">
+
   <header>
-    <div class="role">Seoul National University · Graduate Researcher</div>
-    <h1>이건명</h1>
-    <div class="aff">서울대학교 인공지능전공 (협동과정 인공지능전공)</div>
-    <div class="links">
-      <a href="./mrs2026-p1-03/">P1-03 참고문헌·시험조건 별지</a>
+    <h1>이건명<span>Geonmyeong Lee</span></h1>
+    <p class="aff">서울대학교 협동과정 인공지능전공 대학원생</p>
+    <p class="contact-inline">
+      <a href="mailto:gmlee729@snu.ac.kr">gmlee729@snu.ac.kr</a>
+      <span class="sep">·</span>
+      <a href="tel:010-5416-0168">010-5416-0168</a>
+      <span class="sep">·</span>
       <a href="https://github.com/LGMpr" target="_blank" rel="noopener">GitHub</a>
-    </div>
+    </p>
   </header>
 
   <section>
-    <h2>발표 자료 · Featured</h2>
-    <div class="poster-card">
-      <div class="meta">2026 제6회 국방로봇학회 학술대회 · 포스터 P1-03</div>
-      <div class="title">제원표가 말하지 않는 것: 지상로봇의 군사 임무 적용을 위한 핵심 과제</div>
-      <div class="en">Beyond the Spec Sheet: Key Challenges in Deploying Ground Robots for Military Missions</div>
-      <div class="btns">
-        <a class="btn btn-primary" href="./mrs2026-p1-03/poster/">A0 포스터 보기 · PDF</a>
-        <a class="btn btn-outline" href="./mrs2026-p1-03/">참고문헌·시험조건 별지</a>
-        <a class="btn btn-outline" href="./mrs2026-p1-03/P1-03_references_5p.pdf" target="_blank">참고문헌 별지 PDF (5쪽)</a>
+    <h2>About</h2>
+    <p>
+      서울대학교 인공지능전공에서 지상로봇의 야지 자율항법과 군사 임무 적용을 연구하고 있습니다.
+      군 지상작전 운용 경험을 바탕으로, 실제 작전 환경의 제약 조건과 로보틱스 실증·시험평가를 연결하는 데 관심을 두고 있습니다.
+    </p>
+  </section>
+
+  <section>
+    <h2>Research Interests</h2>
+    <ul>
+      <li>지상로봇(사족보행로봇·UGV)의 군사 임무 적용 및 시험평가 체계</li>
+      <li>비정형 야지 환경에서의 Vision-Language Navigation (VLN) 및 실로봇(Unitree Go2) 검증</li>
+      <li>시각 열화·적대 조건에서의 실패 진단 및 다계층 수습</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Presentations</h2>
+    <div class="pub-item">
+      <div class="pub-title">제원표가 말하지 않는 것: 지상로봇의 군사 임무 적용을 위한 핵심 과제</div>
+      <div class="pub-en">Beyond the Spec Sheet: Key Challenges in Deploying Ground Robots for Military Missions</div>
+      <div class="pub-authors"><u>이건명</u>, 이강훈, 백승원, 김현준, 조창현, 김성돈, 장병탁</div>
+      <div class="pub-venue">제6회 국방로봇학회 학술대회 (MRS 2026), Poster P1-03</div>
+      <div class="pub-links">
+        <a href="./mrs2026-p1-03/poster/">[Poster]</a>
+        <a href="./mrs2026-p1-03/">[References &amp; Conditions]</a>
+        <a href="./mrs2026-p1-03/P1-03_references_5p.pdf" target="_blank">[참고문헌 별지 PDF]</a>
       </div>
     </div>
   </section>
 
   <section>
-    <h2>연구 관심사 · Research Interests</h2>
-    <ul>
-      <li><b>지상로봇의 군사 임무 적용:</b> 군 지상작전 운용 경험과 로보틱스 실증을 연결하는 요구 정의·시험평가 체계</li>
-      <li><b>비정형 야지 자율항법:</b> Unitree Go2 실로봇 기반 소부대 작전 시나리오 Vision-Language Navigation (VLN)</li>
-      <li><b>실패 진단 및 수습:</b> 시각 열화·적대 조건에서의 다계층 실패 대응 및 안전 종료</li>
+    <h2>Contact</h2>
+    <ul class="info-list">
+      <li><span class="k">소속</span>서울대학교 협동과정 인공지능전공</li>
+      <li><span class="k">이메일</span><a href="mailto:gmlee729@snu.ac.kr">gmlee729@snu.ac.kr</a></li>
+      <li><span class="k">연락처</span><a href="tel:010-5416-0168">010-5416-0168</a></li>
+      <li><span class="k">GitHub</span><a href="https://github.com/LGMpr" target="_blank" rel="noopener">github.com/LGMpr</a></li>
     </ul>
   </section>
 
-  <section>
-    <h2>연락처 · Contact</h2>
-    <ul>
-      <li><b>소속:</b> 서울대학교 인공지능전공</li>
-      <li><b>GitHub:</b> <a href="https://github.com/LGMpr" target="_blank" rel="noopener">github.com/LGMpr</a></li>
-      <!-- TODO: 공개할 이메일·Google Scholar·LinkedIn 등을 아래에 추가하세요 -->
-      <li><b>이메일:</b> <i>(업데이트 예정)</i></li>
-    </ul>
-    <p class="note">※ 본 페이지는 학술대회 포스터 연계용 초안 페이지이며, 상세 이력·논문 목록은 추후 업데이트됩니다.</p>
-  </section>
+  <footer>
+    Last updated: Dec 2026 · Geonmyeong Lee
+  </footer>
 
-  <footer>© 2026 이건명 (LGMpr)</footer>
 </div>
 </body>
 </html>
