@@ -92,6 +92,18 @@ tr.sec-row td span{ font-weight:500; color:var(--sub); font-size:0.8rem; margin-
 .supp ul{ margin:0; padding-left:18px; }
 .supp li{ margin-bottom:6px; font-size:0.88rem; }
 .supp .note{ color:var(--sub); font-size:0.82rem; }
+.alt-dl{
+  margin-top:16px; padding:12px 16px;
+  background:#fff; border:1px solid var(--rule); border-radius:10px;
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+  font-size:0.84rem; color:var(--sub);
+}
+.alt-dl a{
+  display:inline-block; padding:5px 12px; border-radius:7px;
+  border:1px solid var(--rule); background:var(--tint); color:var(--navy);
+  text-decoration:none; font-weight:700; font-size:0.82rem;
+}
+.alt-dl a:hover{ background:var(--tint2); }
 .hidden{ display:none !important; }
 
 @media (max-width:740px){
@@ -115,8 +127,7 @@ tr.sec-row td span{ font-weight:500; color:var(--sub); font-size:0.8rem; margin-
     <div class="au">이건명¹, 이강훈¹, 백승원², 김현준², 조창현³, 김성돈¹, 장병탁¹#</div>
     <div class="af">1) 서울대학교 인공지능전공, 2) 육군사관학교 기계·시스템공학과, 3) 국방대학교 AI·로봇학과</div>
     <div class="actions">
-      <a class="a-main" href="./P1-03_references_5p.pdf" target="_blank">인쇄용 PDF (5쪽)</a>
-      <a class="a-sub" href="./P1-03_references_4p.pdf" target="_blank">압축 PDF (4쪽·양면 2장)</a>
+      <a class="a-main" href="./P1-03_references_5p.pdf" target="_blank">참고문헌 별지 PDF (5쪽)</a>
       <a class="a-sub" href="./poster/">A0 포스터 보기</a>
       <a class="a-sub" href="../">발표자 페이지 →</a>
     </div>
@@ -136,7 +147,7 @@ tr.sec-row td span{ font-weight:500; color:var(--sub); font-size:0.8rem; margin-
       <a href="#sec-6">④ 자율 [37–47]</a>
       <a href="#sec-7">⑤ 보안 [48–58]</a>
       <a href="#sec-8">4구역 [59–61]</a>
-      <a href="#supp">보조 [S1–S5]</a>
+      <a href="#supp">보조 [S1–S7]</a>
     </div>
   </div>
 
@@ -331,7 +342,7 @@ tr.sec-row td span{ font-weight:500; color:var(--sub); font-size:0.8rem; margin-
       <td class="no">[25]</td>
       <td class="loc">3구역 ②-08</td>
       <td class="bib"><span class="b b-peer">논문</span> <span class="b b-cmp">UGV 비교 리뷰</span> Bhosale, M., Whitson, J. A., &amp; Jia, Y., <span class="t">A Review of Learning Off-Road Terrain Traversability for Autonomous Ground Vehicles</span>, <i>ASME J. Autonomous Vehicles and Systems</i>, 6(2):020801, Apr. 2026. DOI 10.1115/1.4070847.</td>
-      <td class="cond">오프로드 주행가능성 학습 종설(미 육군 GVSC 공저). 차륜·지반역학(terramechanics) 중심 AGV 문헌·데이터셋 집중 현황 반영. <span class="note">[공식 초록·서지 확인; 유료 본문 미열람]</span></td>
+      <td class="cond">차륜·궤도·다리형(사족 포함) 오프로드 주행가능성 학습 종설(미 육군 GVSC 공저). 단순 시각 분류를 넘어 <b>변형 지면 지반역학(terramechanics)·불확실성/위험 인지·고착 예방 및 복구</b> 통합의 필요성 정리. <span class="note">[공식 초록·서지 확인; 유료 본문 미열람]</span></td>
     </tr>
     <tr class="odd">
       <td class="no">[26]</td>
@@ -434,8 +445,8 @@ tr.sec-row td span{ font-weight:500; color:var(--sub); font-size:0.8rem; margin-
     <tr>
       <td class="no">[41]</td>
       <td class="loc">3구역 ④-16</td>
-      <td class="bib"><span class="b b-peer">논문</span> <span class="b b-cmp">차륜 비교 사례</span> Barber, D. J., Howard, T. M., &amp; Walter, M. R., <span class="t">A Multimodal Interface for Real-Time Soldier-Robot Teaming</span>, <i>Proc. SPIE</i> 9837, 2016. DOI 10.1117/12.2224401.</td>
-      <td class="cond">차륜 Clearpath Husky(미 육군 RCTA 구조) + IMU·굽힘센서 장갑(손동작 9종 중 육군 수신호 2종) + 오프라인 음성인식. <b>명령 종료→수신 중앙값 569.34 ms</b>(범위 291.62–1,682.01 ms, §5); 구성요소 처리시간 측정만 수행, 야외 임무·소음 미시험. <span class="note">[본문 확인]</span></td>
+      <td class="bib"><span class="b b-peer">논문</span> <span class="b b-cmp">차륜 비교 사례</span> Lukin, S. M., et al., <span class="t">SCOUT: A Situated and Multi-Modal Human-Robot Dialogue Corpus</span>, <i>Proc. LREC-COLING 2024</i> (arXiv:2411.12844).</td>
+      <td class="cond">미 육군연구소(ARL) 지휘자·로봇 자연어 대화 말뭉치(차륜 Clearpath Jackal, 골목형·공사 중 실내, <b>지휘자 역 93명·대화 278건</b>, §2·§4). 자동 대화 관리자 실험 4에서 <b>음성인식 WER 25%, 의도 분류 정확도 61~75%</b>; 실외 야지·소음·통신 지연·스트레스 미시험. <span class="note">[원문 HTML 확인]</span></td>
     </tr>
     <tr class="odd">
       <td class="no">[42]</td>
@@ -453,7 +464,7 @@ tr.sec-row td span{ font-weight:500; color:var(--sub); font-size:0.8rem; margin-
       <td class="no">[44]</td>
       <td class="loc">3구역 ④-17</td>
       <td class="bib"><span class="b b-news">현장 보도</span> <span class="b b-cmp">차륜 UGV 비교 사례</span> <i>Ukrainska Pravda</i>, 우크라이나 제1독립의무대대 Maul 후송 UGV 자체 통계 보도, 2026-09-27.</td>
-      <td class="cond">ATV 기반 장갑 캡슐형 후송 UGV 수백 회 임무 자체 집계: <b>성공률 51.9%</b>(부상자 인계 기준), 1회 최대 110 km, <b>부상자 탑승 중 파괴 4.6%</b>, <b>임무당 지원 인원 10명 이상</b>. <span class="note">[기사 원문 대조]</span></td>
+      <td class="cond">ATV 기반 장갑 캡슐형 후송 UGV 수백 회 임무 자체 집계: <b>성공률 51.9%</b>(부상자 인계 기준), 1회 최대 110 km, <b>부상자 탑승 중 파괴 4.6%</b>, <b>임무당 지원 인원 10명 이상</b>(이송·점검·회수·정비 신속대응조 포함). <span class="note">[기사 원문 대조]</span></td>
     </tr>
     <tr>
       <td class="no">[45]</td>
@@ -585,8 +596,15 @@ tr.sec-row td span{ font-weight:500; color:var(--sub); font-size:0.8rem; margin-
     <li><b>[S3] 자율주행 최소위험기동 (4구역 ②):</b> ISO 23793-1:2024, <i>Intelligent transport systems — Minimal risk manoeuvre (MRM) for automated driving — Part 1</i> (최소위험상태와 도달 기동 분리). <span class="note">[공개 범위·서지 확인]</span></li>
     <li><b>[S4] 야전 UGV 고장·HRI 분류 (4구역 ②):</b> Carlson, J., &amp; Murphy, R. R., <i>How UGVs Physically Fail in the Field</i>, IEEE Trans. Robotics, 21(3):423–437, 2005 <span class="note">[초록·교차 확인]</span>; Honig, S. S., &amp; Oron-Gilad, T., <i>Understanding and Resolving Failures in Human-Robot Interaction</i>, Frontiers in Psychology, 9:861, 2018 <span class="note">[원문 확인]</span>.</li>
     <li><b>[S5] Embodied AI 실패 대응·지원 요청·피해 완화 (4구역 ②):</b> Ren, A. Z., et al., <i>Robots That Ask For Help</i> (KnowNo), CoRL 2023, PMLR 229:661–682 <span class="note">[초록·방법 확인]</span>; Ganai, M., et al., <i>Real-Time Out-of-Distribution Failure Prevention via Multi-Modal Reasoning</i> (FORTRESS), CoRL 2025, PMLR 305:283–308 <span class="note">[원문 확인]</span>; Nguyen, D. M., et al., <i>Failing Gracefully: Mitigating Impact of Inevitable Robot Failures</i>, arXiv:2608.05313, 2026 <span class="note">[원문 확인]</span>.</li>
+    <li><b>[S6] 화생방(CBRN) 사족로봇 군 시범 배치 (3구역 ②-09 보충):</b> U.S. Air Force / DVIDS, Minot AFB 5th Civil Engineer Squadron CBRN flight — Ghost Robotics Vision 60 2대("Chappie", "Atom") CBRN 정찰·혹한 시험 배치 보도, 2022. <span class="note">[공개 보도·DVIDS 확인]</span></li>
+    <li><b>[S7] 전장 UGV 노획 현상금 사례 (3구역 ⑤-22 보충):</b> Centre for Analysis of Strategies and Technologies (CAST), 우크라이나 배치 Milrem Robotics THeMIS 궤도 UGV 온전 노획 시 100만 루블 현상금 제시 보도(<i>Business Insider</i>·<i>Janes</i>), 2022-09. <span class="note">[공개 보도 확인]</span></li>
   </ul>
 </section></div>
+
+  <div class="alt-dl">
+    <span>양면 2장 인쇄용 압축본이 필요하신 경우 아래 압축 PDF를 내려받을 수 있습니다.</span>
+    <a href="./P1-03_references_4p.pdf" target="_blank">참고문헌 별지 압축 PDF (4쪽·양면 2장)</a>
+  </div>
 </div>
 
 <script>
